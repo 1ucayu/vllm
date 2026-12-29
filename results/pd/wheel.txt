@@ -1,0 +1,1 @@
+https://wheels.vllm.ai/0b7b826982861f87b93e644d647febc9a176c7d4/vllm-0.36.0rc1.dev1067%2Bg0b7b82698-cp311-abi3-manylinux_2_28_x86_64.whl
