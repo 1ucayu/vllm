@@ -25,6 +25,39 @@ In the [TP1 → TP2 runs](results/ranks/), each policy used three controls and s
 
 All 27 TP1 → TP2 Y outputs matched the clean run with the same topology. A separate all-TP2 reference differed on two of the nine distinct inputs for every policy, including when X was absent. The raw output retains both controls.
 
+### Single-GPU recheck
+
+After [#77539](https://github.com/vllm-project/vllm/pull/77539) moved the scheduler into its own package, the single-GPU run compared [main at 06d3f1292b](https://github.com/vllm-project/vllm/commit/06d3f1292bf7e46dffa53b935ea64bf1951c9cf0) with [the updated PR at 6eacca2701](https://github.com/1ucayu/vllm/commit/6eacca2701223e57fb01292d72935eb8a8777b00). The multi-GPU measurements above use the original pair of commits.
+
+On an A100 SXM4 40 GB, all eleven [regressions](results/cuda-6eacca2701/pytest.txt) caught premature allocation on main and passed on the updated PR. With an independent CUDA stream writing the incoming KV, 80/80 forced-reuse trials had at least one corrupted backup page on [main](results/cuda-6eacca2701/cuda-base.json) and 0/80 on [the PR](results/cuda-6eacca2701/cuda-candidate.json). Half of the 80 trials per tree used no injected delay. Both trees admitted all 40 ordered-writer and spare-capacity controls on the first attempt and preserved their backups.
+
+To repeat this check, use the following values in [Reproduce](#reproduce). In the copied `run.sh`, set `native=2cf11e0663cfc6df76b5d6023ff3fbb4adee3fc0` in place of `native=$base` to select the [same wheel](results/cuda-6eacca2701/wheel.txt). The native sources and build inputs match the recheck base.
+
+```bash
+phase=cuda
+base=06d3f1292bf7e46dffa53b935ea64bf1951c9cf0
+head=6eacca2701223e57fb01292d72935eb8a8777b00
+```
+
+### Waiting allocation and preemption
+
+The [scheduler probe](experiments/test_waiting_order.py) checks whether a failed waiting allocation can preempt a running request and retry within the same scheduling step. It uses the scheduler, block allocator and connector metadata from `6eacca2701`. The NIXL wrapper and worker reports are simulated. Python profiling records calls and returns during each `schedule()`.
+
+The [trace](results/cuda-6eacca2701/waiting-order.txt) covers FCFS and priority scheduling, synchronous and asynchronous scheduling, Pull and Push, and one or two waiting requests. All 16 combinations followed the same sequence.
+
+1. A 15-token request holds four 4-token blocks. The next token still fits. In the two-waiter case, the smaller receive takes two extra blocks before the larger receive fails to fit.
+2. The failed allocation ends the waiting pass. The running request needs a fifth block on the following step. That step preempts it, creates a spill and skips waiting lookups.
+3. On the next pass the large receive is blocked while the spill is pending. After an explicit completion report and cancellation of the preempted request, the large receive obtains its blocks.
+
+These are 16 additional diagnostics outside the 946 repository cases. To run them, set `bundle` to the absolute path of this snapshot. Use a disposable checkout of `6eacca2701` with the single-GPU recheck environment and run from its root.
+
+```bash
+probe=tests/v1/kv_connector/unit/offloading_connector/test_waiting_order.py
+cp "$bundle/experiments/test_waiting_order.py" "$probe"
+.venv/bin/python -m pytest -s -q --disable-warnings --tb=short "$probe"
+# 16 passed in 21.82s
+```
+
 ## How to read the results
 
 - **Single GPU.** [stream_probe.py](experiments/stream_probe.py) takes the destination IDs selected by the NIXL scheduler, then writes the test pattern on an independent CUDA stream. The store runs through the native GPU-to-CPU worker. Each version has six cases, two child orders, five repetitions, and two delay settings. A trial fails byte comparison when `wrong_source_ids` is nonempty. The spare capacity and ordered writer cases are controls. The NIXL library transport is simulated in this probe.
