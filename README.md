@@ -39,23 +39,59 @@ base=06d3f1292bf7e46dffa53b935ea64bf1951c9cf0
 head=6eacca2701223e57fb01292d72935eb8a8777b00
 ```
 
+### A100 PCIe recheck
+
+The next main sync included [#78550](https://github.com/vllm-project/vllm/pull/78550), which changes CPU retention at request finish. The patch relative to main remained byte-for-byte identical. This run compared [61a780da71](https://github.com/vllm-project/vllm/commit/61a780da7105ca6720080773c1aa3f5762691549) with [ba504345de](https://github.com/1ucayu/vllm/commit/ba504345deff48563b8a23a69b6077c44e674170) on an [A100 PCIe 80 GB](results/cuda-ba504345de/gpu.txt). The upstream version and hardware both changed between runs.
+
+The cells count trials with any corrupted backup page, [base](results/cuda-ba504345de/cuda-base.json) → [PR](results/cuda-ba504345de/cuda-candidate.json). Each cell covers both child orders, with five trials per order on each tree.
+
+| Independent-stream probe | No added delay | 85,000,000 extra D2H cycles |
+|---|---:|---:|
+| Request finish | 10/10 → 0/10 | 10/10 → 0/10 |
+| Cache reset | 10/10 → 0/10 | 10/10 → 0/10 |
+| Preempt with a store in flight | 0/10 → 0/10 | 10/10 → 0/10 |
+| New preemption spill | 0/10 → 0/10 | 10/10 → 0/10 |
+| Spare capacity | 0/10 → 0/10 | 0/10 → 0/10 |
+| Ordered writer | 0/10 → 0/10 | 0/10 → 0/10 |
+
+In the two preemption rows without added delay, 13 of 20 base trials dispatched with a pending read. All 20 backups matched. We count corruption by comparing the actual CPU bytes. Both trees admitted all 40 controls on the first attempt.
+
+The 11 new cases failed on the original allocation assertions on this base and passed on the PR. The 946 distinct repository cases passed again. We also ran 79 retention cases for 1,025 distinct passes. The [pytest excerpts](results/cuda-ba504345de/pytest.txt) give the times for each selection. The additional command was run in the candidate tree.
+
+```bash
+.venv/bin/python -m pytest -q --disable-warnings --tb=short \
+  tests/v1/kv_connector/unit/offloading_connector/test_retention.py \
+  tests/v1/kv_offload/cpu/test_retention.py \
+  tests/v1/kv_offload/tiering/test_tiering_offloading.py::TestTieringOffloadingManager::test_a_key_report_reaches_the_leases_of_the_primary_tier
+# 79 passed in 41.79s
+```
+
+Use the following values in [Reproduce](#reproduce). Set `native=06d3f1292bf7e46dffa53b935ea64bf1951c9cf0` in place of `native=$base` in the copied launcher for the [same native wheel](results/cuda-ba504345de/wheel.txt).
+
+```bash
+phase=cuda
+base=61a780da7105ca6720080773c1aa3f5762691549
+head=ba504345deff48563b8a23a69b6077c44e674170
+```
+
 ### Waiting allocation and preemption
 
-The [scheduler probe](experiments/test_waiting_order.py) checks whether a failed waiting allocation can preempt a running request and retry within the same scheduling step. It uses the scheduler, block allocator and connector metadata from `6eacca2701`. The NIXL wrapper and worker reports are simulated. Python profiling records calls and returns during each `schedule()`.
+The [scheduler probe](experiments/test_waiting_order.py) checks whether a failed waiting allocation can preempt a running request and retry within the same scheduling step. It uses the scheduler, block allocator and connector metadata from the tested commit. The NIXL wrapper and worker reports are simulated. Python profiling records calls and returns during each `schedule()`.
 
-The [trace](results/cuda-6eacca2701/waiting-order.txt) covers FCFS and priority scheduling, synchronous and asynchronous scheduling, Pull and Push, and one or two waiting requests. All 16 combinations followed the same sequence.
+The [6eacca2701 trace](results/cuda-6eacca2701/waiting-order.txt) and [ba504345de trace](results/cuda-ba504345de/waiting-order.txt) cover FCFS and priority scheduling, synchronous and asynchronous scheduling, Pull and Push, and one or two waiting requests. The 80 step records match across runs. All 16 combinations followed the same sequence.
 
 1. A 15-token request holds four 4-token blocks. The next token still fits. In the two-waiter case, the smaller receive takes two extra blocks before the larger receive fails to fit.
 2. The failed allocation ends the waiting pass. The running request needs a fifth block on the following step. That step preempts it, creates a spill and skips waiting lookups.
 3. On the next pass the large receive is blocked while the spill is pending. After an explicit completion report and cancellation of the preempted request, the large receive obtains its blocks.
 
-These are 16 additional diagnostics outside the 946 repository cases. To run them, set `bundle` to the absolute path of this snapshot. Use a disposable checkout of `6eacca2701` with the single-GPU recheck environment and run from its root.
+The 16 diagnostics are separate from the repository test counts. To run them, set `bundle` to the absolute path of this snapshot. Use a disposable checkout of either PR commit with the corresponding single-GPU environment and run from its root.
 
 ```bash
 probe=tests/v1/kv_connector/unit/offloading_connector/test_waiting_order.py
 cp "$bundle/experiments/test_waiting_order.py" "$probe"
 .venv/bin/python -m pytest -s -q --disable-warnings --tb=short "$probe"
-# 16 passed in 21.82s
+# 6eacca2701   16 passed in 21.82s
+# ba504345de   16 passed in 8.74s
 ```
 
 ## How to read the results
