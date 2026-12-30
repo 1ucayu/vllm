@@ -1,0 +1,186 @@
+diff --git a/vllm/distributed/kv_transfer/kv_connector/v1/offloading/scheduler/scheduler.py b/vllm/distributed/kv_transfer/kv_connector/v1/offloading/scheduler/scheduler.py
+index 595549793a..83e679b463 100644
+--- a/vllm/distributed/kv_transfer/kv_connector/v1/offloading/scheduler/scheduler.py
++++ b/vllm/distributed/kv_transfer/kv_connector/v1/offloading/scheduler/scheduler.py
+@@ -211,14 +211,6 @@ class _FlushedResetJob:
+     job: TransferJobStatus
+
+
+-class _LoadAllocation(NamedTuple):
+-    """An allocation that may include another connector's load."""
+-
+-    state: RequestOffloadState
+-    groups: tuple[list[int], ...]
+-    own_destinations: Sequence[int] = ()
+-
+-
+ @dataclass(slots=True)
+ class _ManagerResults:
+     """Manager results that take_events() and get_stats() have not handed out."""
+@@ -442,7 +434,7 @@ class OffloadingConnectorScheduler(OffloadingParent):
+         # every post-prefix block in its block table, including MTP reservations.
+         self._current_batch_write_candidate_block_ids: set[int] = set()
+         # Core finalizes the adopted prefix and request status after allocation.
+-        self._possible_peer_loads: list[_LoadAllocation] = []
++        self._possible_peer_loads: list[tuple[RequestOffloadState, list[int]]] = []
+         # if GPU prefix caching is enabled,
+         # Track loaded chunks to avoid redundant loads.
+         self._chunks_being_loaded: set[OffloadKey] | None = (
+@@ -2090,8 +2082,17 @@ class OffloadingConnectorScheduler(OffloadingParent):
+         local = req_status.num_locally_computed_tokens
+         if num_external_tokens == 0:
+             # Includes sibling-managed loads, whose destinations are unknown here.
+-            groups = blocks.get_block_ids(group_ids=self._groups_sharing_offload_pool)
+-            self._possible_peer_loads.append(_LoadAllocation(req_status, groups))
++            group_ids = self._groups_sharing_offload_pool
++            destinations: list[int] = []
++            for group_idx, group_blocks in zip(
++                group_ids, blocks.get_block_ids(group_ids=group_ids), strict=True
++            ):
++                num_prefix_blocks = self._num_prefix_blocks(group_idx, local)
++                destinations.extend(
++                    bid for bid in group_blocks[num_prefix_blocks:] if bid != 0
++                )
++            self._current_batch_write_candidate_block_ids.update(destinations)
++            self._possible_peer_loads.append((req_status, destinations))
+             self._release_plan(req_status)
+             return
+
+@@ -2193,6 +2194,16 @@ class OffloadingConnectorScheduler(OffloadingParent):
+                         req_status.load_key_ranges.append((range_start, range_end, key))
+
+             dst_block_ids.extend(group_blocks[load_start_gpu_block_idx:num_gpu_blocks])
++            if load_start_token is not None:
++                # A sibling may write before or after our range.
++                prefix = self._num_prefix_blocks(group_config.group_idx, local)
++                self._current_batch_write_candidate_block_ids.update(
++                    bid for bid in group_blocks[prefix:] if bid != 0
++                )
++                outside = group_blocks[prefix:load_start_gpu_block_idx]
++                outside.extend(group_blocks[max(prefix, num_gpu_blocks) :])
++                if outside:
++                    self._possible_peer_loads.append((req_status, outside))
+             group_sizes.append(num_pending_gpu_blocks)
+             block_indices.append(load_start_gpu_block_idx)
+
+@@ -2214,11 +2225,6 @@ class OffloadingConnectorScheduler(OffloadingParent):
+             self._current_batch_write_candidate_block_ids.update(
+                 bid for bid in dst_block_ids if bid != 0
+             )
+-        else:
+-            groups = tuple(block_ids[i] for i in self._groups_sharing_offload_pool)
+-            self._possible_peer_loads.append(
+-                _LoadAllocation(req_status, groups, dst_block_ids)
+-            )
+
+         load_job_id = self._generate_job_id()
+         self._current_batch_load_jobs[load_job_id] = TransferJob(
+@@ -2488,39 +2494,22 @@ class OffloadingConnectorScheduler(OffloadingParent):
+                     self._current_batch_jobs_to_flush.add(job_id)
+         return job_id
+
+-    def _record_load_destinations(self, output: SchedulerOutput) -> set[int]:
+-        """Track all possible writes, returning only the peer's part of the hit."""
++    def _stores_before_peer_loads(
++        self, output: SchedulerOutput, store_jobs: dict[int, TransferJob]
++    ) -> set[int]:
++        """Fence the original source blocks of outstanding and same-step stores."""
+         destinations: set[int] = set()
+-        for state, groups, own in self._possible_peer_loads:
++        for state, blocks in self._possible_peer_loads:
+             req = state.req
+-            local = state.num_locally_computed_tokens
+-            running = req.status is RequestStatus.RUNNING
+-            peer = not running or (
+-                output.has_sync_kv_loads and req.num_computed_tokens > local
+-            )
+-            for group_idx, blocks in zip(
+-                self._groups_sharing_offload_pool, groups, strict=True
++            # Async loads park their request. A synchronous peer can extend
++            # the local prefix and start the forward in the same step.
++            if req.status is not RequestStatus.RUNNING or (
++                output.has_sync_kv_loads
++                and req.num_computed_tokens > state.num_locally_computed_tokens
+             ):
+-                prefix = self._num_prefix_blocks(group_idx, local)
+-                self._current_batch_write_candidate_block_ids.update(
+-                    bid for bid in blocks[prefix:] if bid != 0
+-                )
+-                if peer:
+-                    # For a sync hit the remaining suffix is written by compute.
+-                    end = len(blocks)
+-                    config = self._group_configs_by_id.get(group_idx)
+-                    if running and config is not None:
+-                        end = cdiv(req.num_computed_tokens, config.tokens_per_block)
+-                    destinations.update(blocks[prefix:end])
+-            # A sibling may own either side of our range.
+-            destinations.difference_update(own)
++                destinations.update(blocks)
+         self._possible_peer_loads.clear()
+         destinations.discard(0)
+-        return destinations
+-
+-    def _stores_before_peer_loads(
+-        self, destinations: set[int], store_jobs: dict[int, TransferJob]
+-    ) -> set[int]:
+         if not destinations:
+             return set()
+
+@@ -2528,8 +2517,6 @@ class OffloadingConnectorScheduler(OffloadingParent):
+         flushed = ((jid, entry.job) for jid, entry in self._reset_fence.items())
+         waits: set[int] = set()
+         for job_id, job in chain(self._job_statuses.items(), flushed):
+-            if not job.is_store:
+-                continue
+             # A fresh store of this forward must run after its KV is produced.
+             if job_id in store_jobs and job_id not in self._current_batch_jobs_to_flush:
+                 continue
+@@ -2584,7 +2571,6 @@ class OffloadingConnectorScheduler(OffloadingParent):
+                 len(self._reset_fence),
+                 _RESET_FENCE_WARN_S,
+             )
+-        peer_destinations = self._record_load_destinations(scheduler_output)
+         self._update_req_states(scheduler_output)
+         schedule_end_context = ScheduleEndContext(
+             new_req_ids=[req.req_id for req in scheduler_output.scheduled_new_reqs],
+@@ -2635,7 +2621,7 @@ class OffloadingConnectorScheduler(OffloadingParent):
+                 store_jobs |= sink.jobs
+
+         # A spill may have been created in this very step.
+-        jobs_to_wait = self._stores_before_peer_loads(peer_destinations, store_jobs)
++        jobs_to_wait = self._stores_before_peer_loads(scheduler_output, store_jobs)
+         self._current_batch_jobs_to_flush.update(jobs_to_wait)
+         previous_drains = self._draining_req_ids
+         self._draining_req_ids = {
+@@ -3037,7 +3023,6 @@ class OffloadingConnectorScheduler(OffloadingParent):
+         # set if no step ran since; the new ids are merged into it.
+         assert not self._current_batch_load_jobs
+         assert not self._current_batch_sync_loads
+-        assert not self._possible_peer_loads
+         assert not self._current_batch_write_candidate_block_ids
+         # Checked before anything is reset, so an unbound scheduler fails
+         # without leaving the manager and request state half reset.
+diff --git a/vllm/distributed/kv_transfer/kv_connector/v1/offloading/worker.py b/vllm/distributed/kv_transfer/kv_connector/v1/offloading/worker.py
+index 8d7f34138a..92e5060cca 100644
+--- a/vllm/distributed/kv_transfer/kv_connector/v1/offloading/worker.py
++++ b/vllm/distributed/kv_transfer/kv_connector/v1/offloading/worker.py
+@@ -1,7 +1,6 @@
+ # SPDX-License-Identifier: Apache-2.0
+ # SPDX-FileCopyrightText: Copyright contributors to the vLLM project
+ from collections import defaultdict
+-from contextlib import suppress
+ from typing import NamedTuple
+
+ import torch
+@@ -329,10 +328,7 @@ class OffloadingConnectorWorker:
+                 self.worker.make_compute_wait(remaining)
+
+             if jobs_to_wait := kv_connector_metadata.jobs_to_wait:
+-                # The filesystem worker drains all I/O before raising a store
+-                # failure. get_finished() reports it to the cache manager.
+-                with suppress(OSError, RuntimeError):
+-                    self.worker.wait(jobs_to_wait)
++                self.worker.wait(jobs_to_wait)
+                 # A single Push registration can authorize writes to every TP
+                 # shard. Even ranks without a local copy must join this fence.
+                 if self.vllm_config.parallel_config.tensor_parallel_size > 1:
