@@ -1,0 +1,147 @@
+--- a/experiments/stream_probe.py
++++ b/experiments/stream_probe.py
+@@ -53,7 +53,7 @@
+
+
+ def setup(case, index):
+-    n = 1 + PAGES * (2 if case == "spare" else 1)
++    n = 1 + PAGES + (PAGES + 1)
+     trigger = "on_preemption" if case == "spill" else "on_compute"
+     host = dict(
+         kv_connector="OffloadingConnector",
+@@ -112,6 +112,8 @@
+     step_count = 0
+     admission_steps = 0
+     at_submit = 0
++    initial_ids = []
++    resumed_ids = []
+
+     def submit(stream, batch, num_ops):
+         if stream._engine.device_to_cpu:
+@@ -122,9 +124,16 @@
+         return original_submit(stream, batch, num_ops)
+
+     def run_step(running):
+-        nonlocal targets, pending, step_count, at_submit
++        nonlocal targets, pending, step_count, at_submit, initial_ids, resumed_ids
+         out = scheduler.schedule()
+         step_count += 1
++        assert writer.status is RequestStatus.RUNNING
++        ids = list(scheduler.kv_cache_manager.get_block_ids(writer.request_id)[0])
++        if step_count == 1:
++            initial_ids = ids
++        else:
++            resumed_ids = ids
++            assert len(ids) == PAGES + 1 and set(ids).isdisjoint(initial_ids)
+         meta = out.kv_connector_metadata.metadata
+         nx, stores = meta[1 - index], meta[index]
+         for job_id, job in stores.store_jobs.items():
+@@ -158,6 +167,15 @@
+         offload.wait_for_save()
+         offload.get_finished(set())
+         ack = offload.build_connector_worker_meta()
++        # Only after the first attempted allocation has been refused, wait
++        # for the native worker to report completion before retrying.
++        if step_count == 2:
++            while ack is None or not ack.completed_jobs:
++                if time.monotonic_ns() - start > 10_000_000_000:
++                    raise TimeoutError("Missing worker completion")
++                offload.get_finished(set())
++                ack = offload.build_connector_worker_meta()
++            assert set(jobs) == set(ack.completed_jobs)
+         offload.clear_connector_metadata()
+         reports = (None, ack) if index else (ack, None)
+         result = create_model_runner_output(
+@@ -166,16 +184,17 @@
+         scheduler.update_from_output(out, result)
+
+     try:
+-        preempt = case in ("spill", "preempt_inflight")
+         writer = create_request(
+             request_id=1, block_size=BLOCK, num_tokens=PAGES * BLOCK,
+-            max_tokens=2 if preempt else 1,
++            max_tokens=4,
+         )
+         reader = create_request(
+             request_id=2, block_size=BLOCK, num_tokens=PAGES * BLOCK,
+             do_remote_prefill=case != "ordered", num_remote_blocks=PAGES,
+         )
+-        reader.priority = -1
++        writer.prefix_cache_hit_limit = 0
++        assert writer.skip_reading_external_kv
++        reader.priority = 1
+         stamps = torch.arange(gpu[0].shape[0], device="cuda", dtype=torch.int8) + 9
+         for tensor in gpu:
+             tensor.copy_(stamps[:, None])
+@@ -183,17 +202,12 @@
+         scheduler.add_request(writer)
+         with patch.object(TorchCopyStream, "submit", submit):
+             run_step([writer])
+-            if preempt:
+-                run_step([])
+-                assert writer.status is RequestStatus.PREEMPTED
+-            else:
+-                assert writer.is_finished()
+-            if case == "reset":
+-                assert scheduler.reset_connector_cache()
++            assert scheduler.reset_prefix_cache(reset_running_requests=True)
++            assert writer.status is RequestStatus.PREEMPTED
+             scheduler.add_request(reader)
+             start = time.monotonic_ns()
+             while not targets:
+-                run_step([])
++                run_step([writer])
+                 admission_steps += 1
+                 if time.monotonic_ns() - start > 10_000_000_000:
+                     raise TimeoutError(f"No progress: {case}, {writer.status}, {reader.status}")
+@@ -202,6 +216,7 @@
+         pairs = next(iter(jobs.values()))
+         assert len(pairs) == len(targets) == PAGES
+         src, dst = zip(*pairs)
++        assert set(src) == set(initial_ids) == set(targets)
+         bad = set()
+         expected = torch.tensor(src, dtype=torch.int8)[:, None] + 9
+         for tensor in cpu:
+@@ -216,6 +231,7 @@
+             compared_pages=len(src), compared_bytes=sum(t.shape[1] for t in cpu)*len(src),
+             reused=len(set(src).intersection(targets)), pending_overlap=len(pending),
+             wrong_source_ids=sorted(bad), new_contents_ok=True,
++            original=initial_ids, resumed=resumed_ids, targets=targets,
+         )
+     finally:
+         torch.cuda.synchronize()
+@@ -228,7 +244,7 @@
+     print("Device", torch.cuda.get_device_name(0), "tree", tree)
+     rows = []
+     with patch(NIXL_WRAPPER_PATCH, FakeNixlWrapper):
+-        for case in ("finish", "spill", "preempt_inflight", "reset", "spare", "ordered"):
++        for case in ("resume",):
+             for index in (0, 1):
+                 for repeat in range(repeats):
+                     for delay in (0, DELAY):
+@@ -239,19 +255,13 @@
+                         print(case, index, repeat, delay, row["pending_overlap"],
+                               len(row["wrong_source_ids"]), row["admission_steps"])
+     for row in rows:
+-        if row["case"] == "spare":
+-            assert not row["reused"] and row["admission_steps"] == 1, row
++        assert row["reused"] == PAGES
++        if tree == "candidate":
++            assert row["admission_steps"] == 2
++            assert row["pending_overlap"] == 0
++            assert not row["wrong_source_ids"]
+         else:
+-            assert row["reused"] == PAGES, row
+-        if row["case"] == "ordered":
+-            assert row["admission_steps"] == 1, row
+-        elif tree == "candidate":
+-            assert row["pending_overlap"] == 0, row
+-        if tree == "candidate" or row["case"] in ("ordered", "spare"):
+-            assert not row["wrong_source_ids"], row
+-    if tree == "base":
+-        for case in ("finish", "spill"):
+-            assert any(r["wrong_source_ids"] for r in rows if r["case"] == case and r["delay_cycles"]), case
++            assert row["admission_steps"] == 1
+
+
+ if __name__ == "__main__":

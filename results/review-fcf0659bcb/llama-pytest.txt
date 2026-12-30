@@ -1,0 +1,10 @@
+=== llama-previous ===
+tests/v1/kv_connector/unit/test_multi_connector.py:1937: in test_multi_example_connector_consistency
+    assert storage1_scheduler_events[:5] == [
+E   AssertionError: assert ['on_new_requ...locks=[7] 96'] == ['on_new_requ...nnector_meta']
+E     At index 2 diff: 'protect_pending_stores' != 'get_loaded_kv_cache_group_ids_for_prefix 96'
+FAILED tests/v1/kv_connector/unit/test_multi_connector.py::test_multi_example_connector_consistency
+1 failed in 161.92s (0:02:41)
+
+=== llama-candidate ===
+1 passed in 31.46s

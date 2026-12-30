@@ -94,6 +94,100 @@ cp "$bundle/experiments/test_waiting_order.py" "$probe"
 # ba504345de   16 passed in 8.74s
 ```
 
+### Review follow-up
+
+The [review update](https://github.com/vllm-project/vllm/commit/fcf0659bcb91a518f0bb8425a80eb09d28da1aa6) protects the original source IDs even after the request has resumed on other blocks. This run used the native wheel from [main at 61a780da71](https://github.com/vllm-project/vllm/commit/61a780da7105ca6720080773c1aa3f5762691549). The comparison for the review comments is [the previous PR at ba504345de](https://github.com/1ucayu/vllm/commit/ba504345deff48563b8a23a69b6077c44e674170) versus `fcf0659bcb`.
+
+The new Pull and Push cases give the writer four blocks, preempt it with a prefix-cache reset, then let it resume on five fresh blocks with external reads disabled. On the previous PR, the receiver got blocks 1–4 while the old store was pending. On the updated PR the receiver waited through the first worker report and received those four blocks after the second. To compare the two trees, copy just the revised scheduler test into a temporary checkout of `ba504345de` and run the following command on each tree.
+
+```bash
+.venv/bin/python -m pytest -q --disable-warnings --tb=short \
+  tests/v1/kv_connector/unit/offloading_connector/test_scheduler.py::test_nixl_cannot_overwrite_a_pending_store -k resume
+# ba504345de   2 failed, 8 deselected in 16.45s
+# fcf0659bcb   2 passed, 8 deselected in 3.81s
+```
+
+For the full [regression selection](results/review-fcf0659bcb/pytest.txt), the same 13 tests failed at their allocation assertions on main and passed on the updated PR. The [16 scheduling traces](results/review-fcf0659bcb/waiting-order.txt) matched the earlier call order. The `example-previous` and `example-candidate` entries in this log used Qwen3-0.6B in place of Llama-3.2-1B-Instruct. Both runs used the same Qwen revision as the cancellation case. The earlier event assertion failed at index 2, where the connector now records `protect_pending_stores`.
+
+The A100 SXM4 40 GB independent-stream probe recorded 22/40 bad backups with no added delay and 40/40 with added delay on [main](results/review-fcf0659bcb/cuda-base.json). The [updated PR](results/review-fcf0659bcb/cuda-candidate.json) recorded 0/40 in both settings. Both trees passed the 40 controls. To repeat these trials, set `phase=cuda`, `base=61a780da7105ca6720080773c1aa3f5762691549` and `head=fcf0659bcb91a518f0bb8425a80eb09d28da1aa6` in [Reproduce](#reproduce).
+
+#### ExampleConnector event order
+
+The [original GPU test](results/review-fcf0659bcb/llama-pytest.txt) also ran with the specified Meta Llama-3.2-1B-Instruct checkpoint from the Azure ML Meta registry, version 5. Both checkouts used the same locally staged weights and tokenizer at the model's original relative path. On `ba504345de`, event 2 (zero-based) was `protect_pending_stores` where the group-ID query was expected. On `fcf0659bcb` the test passed for both cache-hit runs. The two children record the protection call after lookup, regardless of which supplied the hit.
+
+```bash
+.venv/bin/python -m pytest -q --disable-warnings --tb=short \
+  tests/v1/kv_connector/unit/test_multi_connector.py::test_multi_example_connector_consistency
+# ba504345de   1 failed in 161.92s (0:02:41)
+# fcf0659bcb   1 passed in 31.46s
+```
+
+Counting the Llama case once, the review run passed 1,028 distinct repository cases. The Qwen repeat, the 16 scheduling diagnostics and the independent-stream trials are separate.
+
+#### Resumed writer on CUDA
+
+The same A100 model ran a separate byte comparison for the resume case. The scheduler gave the writer blocks 1–32 and queued its native GPU-to-CPU store. After preemption the writer resumed on 33–65. An independent CUDA stream simulated the incoming NIXL write to 1–32. Both trees used the same input bytes, 28 layers, 32 pages and 14 MiB per trial.
+
+On [ba504345de](results/review-fcf0659bcb/resume-previous.json) all 20 trials admitted the receive on the first attempt while the store was pending. All 640 page comparisons failed. On [fcf0659bcb](results/review-fcf0659bcb/resume-candidate.json) the first attempt waited, then the same destinations were allocated after the worker completion report. All 640 comparisons passed. The incoming bytes matched on both trees. Each tree ran five trials per connector order and delay setting. Ten had no added delay and ten added 85,000,000 cycles to the store stream.
+
+The [resume probe patch](experiments/resume-probe.patch) adapts the single-GPU program. It polls for actual worker completion only if the first allocation was refused. To run it, set `previous` and `candidate` to absolute paths of the two checkouts and `py` to the Python executable from the same environment. Start in this snapshot.
+
+```bash
+bundle=$PWD
+probe_dir=$(mktemp -d)
+mkdir "$probe_dir/experiments"
+cp experiments/stream_probe.py "$probe_dir/experiments/"
+(
+  cd "$probe_dir"
+  git apply "$bundle/experiments/resume-probe.patch"
+)
+probe="$probe_dir/experiments/stream_probe.py"
+(
+  cd "$previous"
+  PYTHONPATH="$PWD" "$py" "$probe" previous "$probe_dir/resume-previous.json"
+)
+(
+  cd "$candidate"
+  PYTHONPATH="$PWD" "$py" "$probe" candidate "$probe_dir/resume-candidate.json"
+)
+```
+
+### Pending spills
+
+The [follow-up commit](https://github.com/vllm-project/vllm/commit/f43830ee32763a892e28a9b0a0ece2cc6f8393be) covers the interval between a cache reset that preempts a writer and construction of its spill. The test starts a higher-priority remote reader while the writer has no transfer job. It checks both NIXL Pull and Push, with the writer either still preempted or aborted after the reset. The first attempt must leave the reader waiting. The next two attempts report one worker completion each. Only after both reports can the receive use blocks 1–4.
+
+The [new cases](results/spill-f43830ee32/pytest.txt) ran on [fcf0659bcb](https://github.com/vllm-project/vllm/commit/fcf0659bcb91a518f0bb8425a80eb09d28da1aa6) with the revised scheduler test copied in, then on `f43830ee32`. The earlier version started the two aborted-writer receives too early. Both non-aborted controls passed. All four cases passed on the fix.
+
+```bash
+.venv/bin/python -m pytest -q --disable-warnings --tb=short \
+  tests/v1/kv_connector/unit/offloading_connector/test_scheduler.py::test_nixl_cannot_overwrite_a_pending_store \
+  -k 'abort_spill or reset_spill'
+# fcf0659bcb   2 failed, 2 passed, 10 deselected in 17.71s
+# f43830ee32   4 passed, 10 deselected in 5.27s
+```
+
+On an A100 SXM4 40 GB the full 17-case selection failed at the allocation assertions on main and passed on the updated PR. The independent CUDA writer recorded 39/40 and 40/40 bad backups respectively without and with extra D2H delay on [main](results/spill-f43830ee32/cuda-base.json). The [PR](results/spill-f43830ee32/cuda-candidate.json) passed all 80 forced reuse trials, all 40 controls and all 20 [resumed-writer trials](results/spill-f43830ee32/resume.json).
+
+To run the main comparison, use `phase=cuda`, `base=61a780da7105ca6720080773c1aa3f5762691549` and `head=f43830ee32763a892e28a9b0a0ece2cc6f8393be` in [Reproduce](#reproduce). The native wheel came from the same base. Use the separate commands above for the Llama consistency test, retention tests, scheduler traces and resumed-writer probe.
+
+The [test excerpts](results/spill-f43830ee32/pytest.txt) cover 1,032 distinct passing repository cases on `f43830ee32` after deduplication by JUnit class and test name. These comprise 651 scheduler cases, 196 MultiConnector CPU cases, 104 worker and metadata cases, 79 retention cases, one Qwen cancellation test and the Llama ExampleConnector test. The [16 scheduling traces](results/spill-f43830ee32/waiting-order.txt) and four HiSparse diagnostics below are additional checks. Ruff, formatting and runtime type checking passed. The test files showed the same 15 existing `KVCacheEvent` diagnostics on main and the PR.
+
+#### HiSparse deferred receives
+
+A [separate scheduler check](experiments/deferred_check.py) used an asynchronous scheduler with HiSparse host and indexer groups. A deterministic test transport supplied a synchronous hit. A simulated failure of that load forced preemption through `update_from_output` while another decode step was in flight. This enabled the scheduler's deferred receive path. Half the cases cancelled the writer before the next allocation. The NIXL wrapper and model outputs were simulated.
+
+In the [four paired cases](results/spill-f43830ee32/deferred.txt), both versions kept the original spill sources 1–4. On `fcf0659bcb`, aborting the writer let NIXL Pull and Push reserve those same IDs as deferred receive destinations. On `f43830ee32`, the reader stayed in `WAITING` with no assigned destinations. Both non-aborted controls passed. This check measures allocation overlap. The separate resumed-writer CUDA probe compares bytes.
+
+Set `bundle` to the absolute path of this snapshot and run the following from each disposable checkout with the regression environment.
+
+```bash
+probe=tests/v1/kv_connector/unit/offloading_connector/test_deferred_check.py
+cp "$bundle/experiments/deferred_check.py" "$probe"
+.venv/bin/python -m pytest -s -q --disable-warnings --tb=short "$probe"
+# fcf0659bcb   2 failed, 2 passed in 15.21s
+# f43830ee32   4 passed in 4.01s
+```
+
 ## How to read the results
 
 - **Single GPU.** [stream_probe.py](experiments/stream_probe.py) takes the destination IDs selected by the NIXL scheduler, then writes the test pattern on an independent CUDA stream. The store runs through the native GPU-to-CPU worker. Each version has six cases, two child orders, five repetitions, and two delay settings. A trial fails byte comparison when `wrong_source_ids` is nonempty. The spare capacity and ordered writer cases are controls. The NIXL library transport is simulated in this probe.
@@ -116,7 +210,7 @@ trial=$(mktemp -d)
 base=ff595acadf72f8c64e1b7355431aab25bb09d2fc
 head=cda48c8b31ad59c997eb693f746cced2ba84f39d
 git init -q "$trial/repo"
-git -C "$trial/repo" fetch --depth=2 --no-tags https://github.com/1ucayu/vllm.git "$head"
+git -C "$trial/repo" fetch --depth=4 --no-tags https://github.com/1ucayu/vllm.git "$head"
 git -C "$trial/repo" archive --format=tar.gz --output="$trial/upstream.tar.gz" "$base"
 git -C "$trial/repo" diff --name-only "$base" "$head" > "$trial/changed.txt"
 git -C "$trial/repo" diff "$base" "$head" > "$trial/change.patch"

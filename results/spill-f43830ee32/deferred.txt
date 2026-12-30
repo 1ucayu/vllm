@@ -1,0 +1,17 @@
+=== fcf0659bcb ===
+RESULT {"transport": "NixlConnector", "abort": false, "state": "PREEMPTED", "scheduled": 3, "processed": 1, "original": [1, 2, 3, 4], "spill": [1, 2, 3, 4], "deferred": false, "destination": [], "reader_status": "WAITING"}
+RESULT {"transport": "NixlConnector", "abort": true, "state": "FINISHED_ABORTED", "scheduled": 3, "processed": 1, "original": [1, 2, 3, 4], "spill": [1, 2, 3, 4], "deferred": true, "destination": [1, 2, 3, 4], "reader_status": "WAITING_FOR_REMOTE_KVS"}
+RESULT {"transport": "NixlPushConnector", "abort": false, "state": "PREEMPTED", "scheduled": 3, "processed": 1, "original": [1, 2, 3, 4], "spill": [1, 2, 3, 4], "deferred": false, "destination": [], "reader_status": "WAITING"}
+RESULT {"transport": "NixlPushConnector", "abort": true, "state": "FINISHED_ABORTED", "scheduled": 3, "processed": 1, "original": [1, 2, 3, 4], "spill": [1, 2, 3, 4], "deferred": true, "destination": [1, 2, 3, 4], "reader_status": "WAITING_FOR_REMOTE_KVS"}
+E   assert (not True)
+E   assert (not True)
+FAILED tests/v1/kv_connector/unit/offloading_connector/test_deferred_check.py::test_deferred_receive_and_pending_spill[NixlConnector-True]
+FAILED tests/v1/kv_connector/unit/offloading_connector/test_deferred_check.py::test_deferred_receive_and_pending_spill[NixlPushConnector-True]
+2 failed, 2 passed in 15.21s
+
+=== f43830ee32 ===
+RESULT {"transport": "NixlConnector", "abort": false, "state": "PREEMPTED", "scheduled": 3, "processed": 1, "original": [1, 2, 3, 4], "spill": [1, 2, 3, 4], "deferred": false, "destination": [], "reader_status": "WAITING"}
+RESULT {"transport": "NixlConnector", "abort": true, "state": "FINISHED_ABORTED", "scheduled": 3, "processed": 1, "original": [1, 2, 3, 4], "spill": [1, 2, 3, 4], "deferred": false, "destination": [], "reader_status": "WAITING"}
+RESULT {"transport": "NixlPushConnector", "abort": false, "state": "PREEMPTED", "scheduled": 3, "processed": 1, "original": [1, 2, 3, 4], "spill": [1, 2, 3, 4], "deferred": false, "destination": [], "reader_status": "WAITING"}
+RESULT {"transport": "NixlPushConnector", "abort": true, "state": "FINISHED_ABORTED", "scheduled": 3, "processed": 1, "original": [1, 2, 3, 4], "spill": [1, 2, 3, 4], "deferred": false, "destination": [], "reader_status": "WAITING"}
+4 passed in 4.01s
