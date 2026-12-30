@@ -1,0 +1,543 @@
+{
+  "tp": {
+    "base": {
+      "normal": {
+        "trials": 3,
+        "bad_backups": 0,
+        "bad_shards": 0,
+        "shards": 384,
+        "changed_tokens": 0,
+        "early_registration": 0,
+        "registration_minus_last_wait_ms": null,
+        "all_tp2_reference_differs": 1
+      },
+      "slow": {
+        "trials": 6,
+        "bad_backups": 6,
+        "bad_shards": 372,
+        "shards": 768,
+        "changed_tokens": 1,
+        "early_registration": 0,
+        "registration_minus_last_wait_ms": null,
+        "all_tp2_reference_differs": 1
+      }
+    },
+    "candidate": {
+      "normal": {
+        "trials": 3,
+        "bad_backups": 0,
+        "bad_shards": 0,
+        "shards": 384,
+        "changed_tokens": 0,
+        "early_registration": 0,
+        "registration_minus_last_wait_ms": [
+          0.927183,
+          0.873783,
+          3.442082
+        ],
+        "all_tp2_reference_differs": 1
+      },
+      "slow": {
+        "trials": 6,
+        "bad_backups": 0,
+        "bad_shards": 0,
+        "shards": 768,
+        "changed_tokens": 0,
+        "early_registration": 0,
+        "registration_minus_last_wait_ms": [
+          1.307903,
+          1.090839,
+          1.656937
+        ],
+        "all_tp2_reference_differs": 1
+      }
+    }
+  },
+  "pd": {
+    "pull-on_compute": {
+      "base": {
+        "normal": {
+          "trials": 6,
+          "bad_backups": 6,
+          "changed_tokens": 2,
+          "bad_pages": 372,
+          "loads_with_pending_reads": 6,
+          "waits": 0,
+          "wait_ms": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "handler_ms": [
+            0.8714715,
+            0.802187,
+            0.991621
+          ],
+          "dispatch_ms": [
+            2.8759375,
+            2.570128,
+            3.184573
+          ],
+          "remote_ms": [
+            139.668005,
+            134.042882,
+            142.610898
+          ]
+        },
+        "slow": {
+          "trials": 6,
+          "bad_backups": 6,
+          "changed_tokens": 2,
+          "bad_pages": 372,
+          "loads_with_pending_reads": 6,
+          "waits": 0,
+          "wait_ms": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "handler_ms": [
+            0.8537375,
+            0.679107,
+            1.528243
+          ],
+          "dispatch_ms": [
+            2.615452,
+            2.235632,
+            3.1871
+          ],
+          "remote_ms": [
+            307.3030845,
+            290.512464,
+            312.487906
+          ]
+        }
+      },
+      "candidate": {
+        "normal": {
+          "trials": 6,
+          "bad_backups": 0,
+          "changed_tokens": 0,
+          "bad_pages": 0,
+          "loads_with_pending_reads": 0,
+          "waits": 6,
+          "wait_ms": [
+            12.576653499999999,
+            12.30366,
+            13.080972
+          ],
+          "handler_ms": [
+            13.414919000000001,
+            12.825354,
+            13.749324
+          ],
+          "dispatch_ms": [
+            15.132303499999999,
+            14.31675,
+            15.538274
+          ],
+          "remote_ms": [
+            145.6233975,
+            142.663856,
+            149.180633
+          ]
+        },
+        "slow": {
+          "trials": 6,
+          "bad_backups": 0,
+          "changed_tokens": 0,
+          "bad_pages": 0,
+          "loads_with_pending_reads": 0,
+          "waits": 6,
+          "wait_ms": [
+            200.162814,
+            182.877739,
+            204.391737
+          ],
+          "handler_ms": [
+            200.979251,
+            183.744996,
+            205.849259
+          ],
+          "dispatch_ms": [
+            202.560156,
+            185.401014,
+            207.650643
+          ],
+          "remote_ms": [
+            334.3880755,
+            321.258648,
+            349.462696
+          ]
+        }
+      }
+    },
+    "pull-on_preemption": {
+      "base": {
+        "normal": {
+          "trials": 6,
+          "bad_backups": 0,
+          "changed_tokens": 0,
+          "bad_pages": 0,
+          "loads_with_pending_reads": 0,
+          "waits": 0,
+          "wait_ms": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "handler_ms": [
+            0.0045135,
+            0.003556,
+            0.00526
+          ],
+          "dispatch_ms": [
+            1.5730205000000002,
+            1.443122,
+            1.835884
+          ],
+          "remote_ms": [
+            131.79560400000003,
+            127.44525,
+            137.68527
+          ]
+        },
+        "slow": {
+          "trials": 6,
+          "bad_backups": 6,
+          "changed_tokens": 1,
+          "bad_pages": 378,
+          "loads_with_pending_reads": 6,
+          "waits": 0,
+          "wait_ms": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "handler_ms": [
+            0.029771,
+            0.022041,
+            0.03201
+          ],
+          "dispatch_ms": [
+            1.4499849999999999,
+            1.346963,
+            1.541215
+          ],
+          "remote_ms": [
+            264.901943,
+            248.499799,
+            269.587101
+          ]
+        }
+      },
+      "candidate": {
+        "normal": {
+          "trials": 6,
+          "bad_backups": 0,
+          "changed_tokens": 0,
+          "bad_pages": 0,
+          "loads_with_pending_reads": 0,
+          "waits": 0,
+          "wait_ms": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "handler_ms": [
+            0.004834,
+            0.003908,
+            0.006442
+          ],
+          "dispatch_ms": [
+            1.7394180000000001,
+            1.46975,
+            2.103722
+          ],
+          "remote_ms": [
+            134.83414199999999,
+            129.102302,
+            141.63293
+          ]
+        },
+        "slow": {
+          "trials": 6,
+          "bad_backups": 0,
+          "changed_tokens": 0,
+          "bad_pages": 0,
+          "loads_with_pending_reads": 0,
+          "waits": 6,
+          "wait_ms": [
+            161.94113049999999,
+            152.344998,
+            165.274885
+          ],
+          "handler_ms": [
+            162.024531,
+            152.439143,
+            165.33104
+          ],
+          "dispatch_ms": [
+            163.65162450000003,
+            153.977481,
+            166.691496
+          ],
+          "remote_ms": [
+            296.3179105,
+            291.106493,
+            308.388836
+          ]
+        }
+      }
+    },
+    "push-on_compute": {
+      "base": {
+        "normal": {
+          "trials": 6,
+          "bad_backups": 0,
+          "changed_tokens": 0,
+          "bad_pages": 0,
+          "loads_with_pending_reads": 6,
+          "waits": 0,
+          "wait_ms": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "handler_ms": [
+            0.7428015,
+            0.70722,
+            1.161619
+          ],
+          "dispatch_ms": [
+            2.5103410000000004,
+            2.384582,
+            3.731924
+          ],
+          "remote_ms": [
+            154.0806945,
+            151.50339,
+            174.305215
+          ]
+        },
+        "slow": {
+          "trials": 6,
+          "bad_backups": 6,
+          "changed_tokens": 2,
+          "bad_pages": 372,
+          "loads_with_pending_reads": 6,
+          "waits": 0,
+          "wait_ms": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "handler_ms": [
+            0.6887665000000001,
+            0.541611,
+            1.556466
+          ],
+          "dispatch_ms": [
+            2.295746,
+            1.957763,
+            3.157085
+          ],
+          "remote_ms": [
+            309.58979750000003,
+            292.237487,
+            316.719684
+          ]
+        }
+      },
+      "candidate": {
+        "normal": {
+          "trials": 6,
+          "bad_backups": 0,
+          "changed_tokens": 0,
+          "bad_pages": 0,
+          "loads_with_pending_reads": 0,
+          "waits": 6,
+          "wait_ms": [
+            8.839853,
+            8.705316,
+            9.58291
+          ],
+          "handler_ms": [
+            9.7840565,
+            9.290514,
+            10.656204
+          ],
+          "dispatch_ms": [
+            11.527966,
+            10.747838,
+            12.598332
+          ],
+          "remote_ms": [
+            167.80001,
+            155.764458,
+            185.846072
+          ]
+        },
+        "slow": {
+          "trials": 6,
+          "bad_backups": 0,
+          "changed_tokens": 0,
+          "bad_pages": 0,
+          "loads_with_pending_reads": 0,
+          "waits": 6,
+          "wait_ms": [
+            194.95252449999998,
+            178.09079,
+            200.763748
+          ],
+          "handler_ms": [
+            196.0851365,
+            179.016789,
+            201.717361
+          ],
+          "dispatch_ms": [
+            197.5639355,
+            180.788077,
+            203.539759
+          ],
+          "remote_ms": [
+            353.6513065,
+            346.088644,
+            364.146246
+          ]
+        }
+      }
+    },
+    "push-on_preemption": {
+      "base": {
+        "normal": {
+          "trials": 6,
+          "bad_backups": 0,
+          "changed_tokens": 0,
+          "bad_pages": 0,
+          "loads_with_pending_reads": 0,
+          "waits": 0,
+          "wait_ms": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "handler_ms": [
+            0.0047535,
+            0.004408,
+            0.006422
+          ],
+          "dispatch_ms": [
+            1.839614,
+            1.613922,
+            2.10544
+          ],
+          "remote_ms": [
+            160.9463045,
+            148.066221,
+            174.746999
+          ]
+        },
+        "slow": {
+          "trials": 6,
+          "bad_backups": 6,
+          "changed_tokens": 1,
+          "bad_pages": 378,
+          "loads_with_pending_reads": 6,
+          "waits": 0,
+          "wait_ms": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "handler_ms": [
+            0.0349855,
+            0.022462,
+            0.041728
+          ],
+          "dispatch_ms": [
+            1.4816150000000001,
+            1.356802,
+            1.844603
+          ],
+          "remote_ms": [
+            263.654026,
+            245.798589,
+            276.41436
+          ]
+        }
+      },
+      "candidate": {
+        "normal": {
+          "trials": 6,
+          "bad_backups": 0,
+          "changed_tokens": 0,
+          "bad_pages": 0,
+          "loads_with_pending_reads": 0,
+          "waits": 0,
+          "wait_ms": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "handler_ms": [
+            0.0044785,
+            0.004018,
+            0.00571
+          ],
+          "dispatch_ms": [
+            1.661088,
+            1.598902,
+            1.944445
+          ],
+          "remote_ms": [
+            155.401248,
+            150.950124,
+            176.065462
+          ]
+        },
+        "slow": {
+          "trials": 6,
+          "bad_backups": 0,
+          "changed_tokens": 0,
+          "bad_pages": 0,
+          "loads_with_pending_reads": 0,
+          "waits": 6,
+          "wait_ms": [
+            141.290234,
+            136.464959,
+            153.642171
+          ],
+          "handler_ms": [
+            141.379326,
+            136.520303,
+            153.722751
+          ],
+          "dispatch_ms": [
+            143.018845,
+            138.018536,
+            155.527245
+          ],
+          "remote_ms": [
+            300.110324,
+            290.737158,
+            319.0927
+          ]
+        }
+      }
+    }
+  },
+  "cuda": {
+    "candidate": {
+      "normal": 0,
+      "slow": 0
+    }
+  },
+  "native": "49130c548905a096cc70e91a16de356e1ac4b834",
+  "tests": {
+    "focused": "28 passed in 31.09s",
+    "model": "1 passed, 18 warnings in 18.25s",
+    "probes": "22 passed in 21.50s"
+  },
+  "passed": 29
+}

@@ -1,5 +1,11 @@
 # A100 reproduction for unordered MultiConnector loads
 
+## Current offloading-only revision
+
+[PR #78797](https://github.com/vllm-project/vllm/pull/78797) now uses the existing offloading hooks to order peer writes after old reads. The [offloading-only report](offloading-only/README.md) covers the local wait and the TP barrier on A100, the raw comparisons, test commands and [the recheck after #77225](offloading-only/README.md#recheck-after-the-upstream-miss-path-change). [Sohom and I agreed](https://github.com/vllm-project/vllm/pull/78797#issuecomment-8229557844) to keep the fix in #78797. The local-wait control is pinned to `0d7014d3c7`.
+
+## Original reproducer and earlier allocation holds
+
 The tests check whether a native KV offload store preserves the old bytes when another connector writes to the same physical blocks. They run the same prompts on [upstream ff595acadf](https://github.com/vllm-project/vllm/commit/ff595acadf72f8c64e1b7355431aab25bb09d2fc) and [the candidate cda48c8b31](https://github.com/1ucayu/vllm/commit/cda48c8b31ad59c997eb693f746cced2ba84f39d). The original issue was raised during the [review of #76091](https://github.com/vllm-project/vllm/pull/76091#issuecomment-7921667973).
 
 The inputs are synthetic token IDs. The tests deliberately constrain the GPU block pool. Each pair uses the same hardware and binary extensions. The candidate changes the Python scheduler-side connectors. The exact model, driver, wheel and pytest output are recorded alongside the raw samples. Python 3.13.18, PyTorch 2.14.0+cu132, NIXL 1.6.0 and Qwen3-0.6B revision `c1899de289a04d12100db370d81485cdf75e47ca` were used. The model runs use BF16, 16 tokens per block, eager execution, synchronous scheduling and batch invariance.

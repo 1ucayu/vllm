@@ -1,0 +1,112 @@
+{
+  "after": {
+    "summary": "25 passed in 27.55s",
+    "counts": {
+      "passed": 25
+    },
+    "unique_added": 25
+  },
+  "model": {
+    "summary": "1 passed, 98 warnings in 52.38s",
+    "counts": {
+      "passed": 1
+    },
+    "unique_added": 1
+  },
+  "multi": {
+    "summary": "201 passed, 48 deselected in 95.73s (0:01:35)",
+    "counts": {
+      "passed": 201
+    },
+    "unique_added": 192
+  },
+  "non-scheduler": {
+    "summary": "588 passed, 18 warnings in 318.24s (0:05:18)",
+    "counts": {
+      "passed": 588
+    },
+    "unique_added": 572
+  },
+  "core": {
+    "summary": "62 passed, 316 deselected in 35.63s",
+    "counts": {
+      "passed": 62
+    },
+    "unique_added": 62
+  },
+  "scheduler": {
+    "summary": "671 passed in 341.38s (0:05:41)",
+    "counts": {
+      "passed": 671
+    },
+    "unique_added": 671
+  },
+  "backends": {
+    "summary": "420 passed, 5 skipped in 189.20s (0:03:09)",
+    "counts": {
+      "passed": 420,
+      "skipped": 5
+    },
+    "unique_added": 420
+  },
+  "before": {
+    "summary": "19 failed, 2 passed in 12.65s",
+    "counts": {
+      "failure": 19,
+      "passed": 2
+    }
+  },
+  "draft": {
+    "summary": "3 failed, 18 passed in 15.77s",
+    "counts": {
+      "passed": 18,
+      "failure": 3
+    }
+  },
+  "wide-sync": {
+    "summary": "2 failed, 4 passed in 5.95s",
+    "counts": {
+      "passed": 4,
+      "failure": 2
+    }
+  },
+  "shared": {
+    "summary": "16 passed in 13.15s",
+    "counts": {
+      "passed": 16
+    }
+  },
+  "seed-0": {
+    "summary": "12 passed in 10.00s",
+    "counts": {
+      "passed": 12
+    }
+  },
+  "seed-12345": {
+    "summary": "12 passed in 10.62s",
+    "counts": {
+      "passed": 12
+    }
+  },
+  "probes-base": {
+    "summary": "16 failed, 6 passed in 10.84s",
+    "counts": {
+      "failure": 16,
+      "passed": 6
+    }
+  },
+  "probes-draft": {
+    "summary": "22 passed in 10.55s",
+    "counts": {
+      "passed": 22
+    }
+  },
+  "probes-candidate": {
+    "summary": "22 passed in 20.45s",
+    "counts": {
+      "passed": 22
+    }
+  },
+  "unique_passed": 1943,
+  "unique_skipped": 5
+}

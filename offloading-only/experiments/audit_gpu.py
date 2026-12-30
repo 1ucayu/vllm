@@ -17,10 +17,10 @@ def interval(values):
     return [median(nums), min(nums), max(nums)]
 
 
-def verify_tp(root):
+def verify_tp(root, trees=TREES):
     results = {}
     samples = None
-    for tree in TREES:
+    for tree in trees:
         rows = read(root, f"tp-{tree}")
         schedule = [(r["sample"], r["slow_rank"]) for r in rows]
         assert len(set(i for i, _ in schedule)) == len(rows) == 9
@@ -74,13 +74,13 @@ def verify_tp(root):
     return results
 
 
-def verify_pd(root):
+def verify_pd(root, trees=TREES):
     results = {}
     for mode in ("pull", "push"):
         for trigger in ("on_compute", "on_preemption"):
             name = f"{mode}-{trigger}"
             results[name] = {}
-            for tree in TREES:
+            for tree in trees:
                 rows = read(root, f"{name}-{tree}")
                 assert [r["sample"] for r in rows] == list(range(12))
                 results[name][tree] = {}
@@ -128,10 +128,10 @@ def verify_pd(root):
     return results
 
 
-def verify_cuda(root):
+def verify_cuda(root, trees=("base", "candidate")):
     out = {}
     keys = None
-    for tree in ("base", "candidate"):
+    for tree in trees:
         data = read(root, f"cuda-{tree}")
         selected = {
             (r["case"], r["offload_index"], r["repeat"], r["delay_cycles"])
@@ -182,10 +182,14 @@ if __name__ == "__main__":
     import sys
 
     root = Path(sys.argv[1])
+    sync = "--sync" in sys.argv[2:]
+    pair = ("base", "candidate")
+    trees = pair if sync else TREES
     summary = dict(
-        tp=verify_tp(root),
-        pd=verify_pd(root),
-        cuda=verify_cuda(root),
-        resume=verify_resume(root),
+        tp=verify_tp(root, trees),
+        pd=verify_pd(root, trees),
+        cuda=verify_cuda(root, ("candidate",) if sync else pair),
     )
+    if not sync:
+        summary["resume"] = verify_resume(root)
     print(json.dumps(summary, indent=2))

@@ -1,0 +1,650 @@
+{
+  "PROBE": [
+    {
+      "transport": "NixlConnector",
+      "trigger": "on_compute",
+      "release": "finish",
+      "previous": [
+        0
+      ],
+      "targets": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "sources": {
+        "0": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "flush": [
+        0
+      ],
+      "wait": [
+        0
+      ],
+      "conflicts": [
+        0
+      ]
+    },
+    {
+      "transport": "NixlConnector",
+      "trigger": "on_compute",
+      "release": "reset",
+      "previous": [
+        0
+      ],
+      "targets": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "sources": {
+        "0": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "flush": [
+        0
+      ],
+      "wait": [
+        0
+      ],
+      "conflicts": [
+        0
+      ]
+    },
+    {
+      "transport": "NixlConnector",
+      "trigger": "on_compute",
+      "release": "preempt",
+      "previous": [
+        0
+      ],
+      "targets": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "sources": {
+        "0": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "flush": [
+        0
+      ],
+      "wait": [
+        0
+      ],
+      "conflicts": [
+        0
+      ]
+    },
+    {
+      "transport": "NixlConnector",
+      "trigger": "on_compute",
+      "release": "resume",
+      "previous": [
+        0
+      ],
+      "targets": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "sources": {
+        "0": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "flush": [
+        0
+      ],
+      "wait": [
+        0
+      ],
+      "conflicts": [
+        0
+      ]
+    },
+    {
+      "transport": "NixlConnector",
+      "trigger": "on_preemption",
+      "release": "preempt",
+      "previous": [
+        0
+      ],
+      "targets": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "sources": {
+        "0": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "flush": [
+        0
+      ],
+      "wait": [
+        0
+      ],
+      "conflicts": [
+        0
+      ]
+    },
+    {
+      "transport": "NixlConnector",
+      "trigger": "on_preemption",
+      "release": "reset_spill",
+      "previous": [],
+      "targets": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "sources": {
+        "0": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "flush": [
+        0
+      ],
+      "wait": [
+        0
+      ],
+      "conflicts": [
+        0
+      ]
+    },
+    {
+      "transport": "NixlConnector",
+      "trigger": "on_preemption",
+      "release": "restart",
+      "previous": [],
+      "targets": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "sources": {},
+      "flush": [],
+      "wait": [],
+      "conflicts": []
+    },
+    {
+      "transport": "NixlConnector",
+      "trigger": "on_preemption",
+      "release": "abort_spill",
+      "previous": [],
+      "targets": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "sources": {},
+      "flush": [],
+      "wait": [],
+      "conflicts": []
+    },
+    {
+      "transport": "NixlPushConnector",
+      "trigger": "on_compute",
+      "release": "finish",
+      "previous": [
+        0
+      ],
+      "targets": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "sources": {
+        "0": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "flush": [
+        0
+      ],
+      "wait": [
+        0
+      ],
+      "conflicts": [
+        0
+      ]
+    },
+    {
+      "transport": "NixlPushConnector",
+      "trigger": "on_compute",
+      "release": "reset",
+      "previous": [
+        0
+      ],
+      "targets": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "sources": {
+        "0": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "flush": [
+        0
+      ],
+      "wait": [
+        0
+      ],
+      "conflicts": [
+        0
+      ]
+    },
+    {
+      "transport": "NixlPushConnector",
+      "trigger": "on_compute",
+      "release": "preempt",
+      "previous": [
+        0
+      ],
+      "targets": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "sources": {
+        "0": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "flush": [
+        0
+      ],
+      "wait": [
+        0
+      ],
+      "conflicts": [
+        0
+      ]
+    },
+    {
+      "transport": "NixlPushConnector",
+      "trigger": "on_compute",
+      "release": "resume",
+      "previous": [
+        0
+      ],
+      "targets": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "sources": {
+        "0": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "flush": [
+        0
+      ],
+      "wait": [
+        0
+      ],
+      "conflicts": [
+        0
+      ]
+    },
+    {
+      "transport": "NixlPushConnector",
+      "trigger": "on_preemption",
+      "release": "preempt",
+      "previous": [
+        0
+      ],
+      "targets": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "sources": {
+        "0": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "flush": [
+        0
+      ],
+      "wait": [
+        0
+      ],
+      "conflicts": [
+        0
+      ]
+    },
+    {
+      "transport": "NixlPushConnector",
+      "trigger": "on_preemption",
+      "release": "reset_spill",
+      "previous": [],
+      "targets": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "sources": {
+        "0": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "flush": [
+        0
+      ],
+      "wait": [
+        0
+      ],
+      "conflicts": [
+        0
+      ]
+    },
+    {
+      "transport": "NixlPushConnector",
+      "trigger": "on_preemption",
+      "release": "restart",
+      "previous": [],
+      "targets": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "sources": {},
+      "flush": [],
+      "wait": [],
+      "conflicts": []
+    },
+    {
+      "transport": "NixlPushConnector",
+      "trigger": "on_preemption",
+      "release": "abort_spill",
+      "previous": [],
+      "targets": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "sources": {},
+      "flush": [],
+      "wait": [],
+      "conflicts": []
+    }
+  ],
+  "RESULT": [
+    {
+      "transport": "NixlConnector",
+      "mode": "restart",
+      "state": "PREEMPTED",
+      "scheduled": 3,
+      "processed": 1,
+      "original": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "spill": [],
+      "deferred": true,
+      "destination": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "reader_status": "WAITING_FOR_REMOTE_KVS"
+    },
+    {
+      "transport": "NixlConnector",
+      "mode": "spill",
+      "state": "PREEMPTED",
+      "scheduled": 3,
+      "processed": 1,
+      "original": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "spill": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "deferred": true,
+      "destination": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "reader_status": "WAITING_FOR_REMOTE_KVS"
+    },
+    {
+      "transport": "NixlConnector",
+      "mode": "abort",
+      "state": "FINISHED_ABORTED",
+      "scheduled": 3,
+      "processed": 1,
+      "original": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "spill": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "deferred": true,
+      "destination": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "reader_status": "WAITING_FOR_REMOTE_KVS"
+    },
+    {
+      "transport": "NixlPushConnector",
+      "mode": "restart",
+      "state": "PREEMPTED",
+      "scheduled": 3,
+      "processed": 1,
+      "original": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "spill": [],
+      "deferred": true,
+      "destination": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "reader_status": "WAITING_FOR_REMOTE_KVS"
+    },
+    {
+      "transport": "NixlPushConnector",
+      "mode": "spill",
+      "state": "PREEMPTED",
+      "scheduled": 3,
+      "processed": 1,
+      "original": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "spill": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "deferred": true,
+      "destination": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "reader_status": "WAITING_FOR_REMOTE_KVS"
+    },
+    {
+      "transport": "NixlPushConnector",
+      "mode": "abort",
+      "state": "FINISHED_ABORTED",
+      "scheduled": 3,
+      "processed": 1,
+      "original": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "spill": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "deferred": true,
+      "destination": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "reader_status": "WAITING_FOR_REMOTE_KVS"
+    }
+  ],
+  "DISPATCH": [
+    {
+      "transport": "NixlConnector",
+      "mode": "restart",
+      "wait": [],
+      "spill": [],
+      "recv": true
+    },
+    {
+      "transport": "NixlConnector",
+      "mode": "spill",
+      "wait": [
+        0
+      ],
+      "spill": [
+        0
+      ],
+      "recv": true
+    },
+    {
+      "transport": "NixlConnector",
+      "mode": "abort",
+      "wait": [
+        0
+      ],
+      "spill": [
+        0
+      ],
+      "recv": true
+    },
+    {
+      "transport": "NixlPushConnector",
+      "mode": "restart",
+      "wait": [],
+      "spill": [],
+      "recv": true
+    },
+    {
+      "transport": "NixlPushConnector",
+      "mode": "spill",
+      "wait": [
+        0
+      ],
+      "spill": [
+        0
+      ],
+      "recv": true
+    },
+    {
+      "transport": "NixlPushConnector",
+      "mode": "abort",
+      "wait": [
+        0
+      ],
+      "spill": [
+        0
+      ],
+      "recv": true
+    }
+  ]
+}

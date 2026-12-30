@@ -1,0 +1,219 @@
+=== after ===
+25 passed in 27.55s
+
+=== model ===
+1 passed, 98 warnings in 52.38s
+
+=== multi ===
+201 passed, 48 deselected in 95.73s (0:01:35)
+
+=== non-scheduler ===
+588 passed, 18 warnings in 318.24s (0:05:18)
+
+=== core ===
+62 passed, 316 deselected in 35.63s
+
+=== scheduler ===
+671 passed in 341.38s (0:05:41)
+
+=== backends ===
+420 passed, 5 skipped in 189.20s (0:03:09)
+
+=== before ===
+tests/v1/kv_connector/unit/offloading_connector/test_unordered_load_traffic.py:258: in test_unordered_load_starts_after_overlapping_stores
+    assert blocks.isdisjoint(read_by_stores), (step, request_id)
+E   AssertionError: (89, 'id-34')
+E   assert False
+tests/v1/kv_connector/unit/offloading_connector/test_unordered_load_traffic.py:258: in test_unordered_load_starts_after_overlapping_stores
+    assert blocks.isdisjoint(read_by_stores), (step, request_id)
+E   AssertionError: (65, 'id-22')
+E   assert False
+tests/v1/kv_connector/unit/offloading_connector/test_unordered_load_traffic.py:258: in test_unordered_load_starts_after_overlapping_stores
+    assert blocks.isdisjoint(read_by_stores), (step, request_id)
+E   AssertionError: (78, 'id-28')
+E   assert False
+tests/v1/kv_connector/unit/offloading_connector/test_unordered_load_traffic.py:258: in test_unordered_load_starts_after_overlapping_stores
+    assert blocks.isdisjoint(read_by_stores), (step, request_id)
+E   AssertionError: (24, 'id-8')
+E   assert False
+tests/v1/kv_connector/unit/offloading_connector/test_unordered_load_traffic.py:258: in test_unordered_load_starts_after_overlapping_stores
+    assert blocks.isdisjoint(read_by_stores), (step, request_id)
+E   AssertionError: (5, 'id-3')
+E   assert False
+tests/v1/kv_connector/unit/offloading_connector/test_unordered_load_traffic.py:258: in test_unordered_load_starts_after_overlapping_stores
+    assert blocks.isdisjoint(read_by_stores), (step, request_id)
+E   AssertionError: (45, 'id-11')
+E   assert False
+tests/v1/kv_connector/unit/offloading_connector/test_unordered_load_traffic.py:258: in test_unordered_load_starts_after_overlapping_stores
+    assert blocks.isdisjoint(read_by_stores), (step, request_id)
+E   AssertionError: (144, 'id-47')
+E   assert False
+tests/v1/kv_connector/unit/offloading_connector/test_unordered_load_traffic.py:258: in test_unordered_load_starts_after_overlapping_stores
+    assert blocks.isdisjoint(read_by_stores), (step, request_id)
+E   AssertionError: (289, 'id-77')
+E   assert False
+tests/v1/kv_connector/unit/offloading_connector/test_unordered_load_traffic.py:258: in test_unordered_load_starts_after_overlapping_stores
+    assert blocks.isdisjoint(read_by_stores), (step, request_id)
+E   AssertionError: (25, 'id-10')
+E   assert False
+tests/v1/kv_connector/unit/offloading_connector/test_unordered_load_traffic.py:258: in test_unordered_load_starts_after_overlapping_stores
+    assert blocks.isdisjoint(read_by_stores), (step, request_id)
+E   AssertionError: (10, 'id-5')
+E   assert False
+tests/v1/kv_connector/unit/offloading_connector/test_unordered_load_traffic.py:258: in test_unordered_load_starts_after_overlapping_stores
+    assert blocks.isdisjoint(read_by_stores), (step, request_id)
+E   AssertionError: (100, 'id-30')
+E   assert False
+tests/v1/kv_connector/unit/offloading_connector/test_unordered_load_traffic.py:258: in test_unordered_load_starts_after_overlapping_stores
+    assert blocks.isdisjoint(read_by_stores), (step, request_id)
+E   AssertionError: (95, 'id-24')
+E   assert False
+tests/v1/kv_connector/unit/test_multi_connector.py:988: in test_peer_load_waits_only_for_the_store_it_overlaps
+    assert cpu.jobs_to_wait == (set() if load == "miss" else {stores[0][0]})
+E   assert set() == {0}
+tests/v1/kv_connector/unit/test_multi_connector.py:988: in test_peer_load_waits_only_for_the_store_it_overlaps
+    assert cpu.jobs_to_wait == (set() if load == "miss" else {stores[0][0]})
+E   assert set() == {0}
+tests/v1/kv_connector/unit/test_multi_connector.py:988: in test_peer_load_waits_only_for_the_store_it_overlaps
+    assert cpu.jobs_to_wait == (set() if load == "miss" else {stores[0][0]})
+E   assert set() == {0}
+tests/v1/kv_connector/unit/test_multi_connector.py:988: in test_peer_load_waits_only_for_the_store_it_overlaps
+    assert cpu.jobs_to_wait == (set() if load == "miss" else {stores[0][0]})
+E   assert set() == {0}
+tests/v1/kv_connector/unit/test_multi_connector.py:1018: in test_peer_load_keeps_hybrid_eviction_order
+    assert waits and waits <= stores.keys()
+E   assert (set())
+tests/v1/kv_connector/unit/test_multi_connector.py:910: in test_cpu_offload_split_load_flushes_peer_suffix_and_resumes
+    assert cpu.jobs_to_wait == {store_id}
+E   assert set() == {1}
+tests/v1/kv_connector/unit/test_multi_connector.py:938: in test_cpu_offload_split_load_flushes_store_reused_only_by_peer_prefix
+    assert cpu.jobs_to_wait == {store_id}
+E   assert set() == {1}
+FAILED tests/v1/kv_connector/unit/offloading_connector/test_unordered_load_traffic.py::test_unordered_load_starts_after_overlapping_stores[full-on_compute-False]
+FAILED tests/v1/kv_connector/unit/offloading_connector/test_unordered_load_traffic.py::test_unordered_load_starts_after_overlapping_stores[full-on_compute-True]
+FAILED tests/v1/kv_connector/unit/offloading_connector/test_unordered_load_traffic.py::test_unordered_load_starts_after_overlapping_stores[full-on_preemption-False]
+FAILED tests/v1/kv_connector/unit/offloading_connector/test_unordered_load_traffic.py::test_unordered_load_starts_after_overlapping_stores[full-on_preemption-True]
+FAILED tests/v1/kv_connector/unit/offloading_connector/test_unordered_load_traffic.py::test_unordered_load_starts_after_overlapping_stores[sliding_window-on_compute-False]
+FAILED tests/v1/kv_connector/unit/offloading_connector/test_unordered_load_traffic.py::test_unordered_load_starts_after_overlapping_stores[sliding_window-on_compute-True]
+FAILED tests/v1/kv_connector/unit/offloading_connector/test_unordered_load_traffic.py::test_unordered_load_starts_after_overlapping_stores[sliding_window-on_preemption-False]
+FAILED tests/v1/kv_connector/unit/offloading_connector/test_unordered_load_traffic.py::test_unordered_load_starts_after_overlapping_stores[sliding_window-on_preemption-True]
+FAILED tests/v1/kv_connector/unit/offloading_connector/test_unordered_load_traffic.py::test_unordered_load_starts_after_overlapping_stores[mamba-on_compute-False]
+FAILED tests/v1/kv_connector/unit/offloading_connector/test_unordered_load_traffic.py::test_unordered_load_starts_after_overlapping_stores[mamba-on_compute-True]
+FAILED tests/v1/kv_connector/unit/offloading_connector/test_unordered_load_traffic.py::test_unordered_load_starts_after_overlapping_stores[mamba-on_preemption-False]
+FAILED tests/v1/kv_connector/unit/offloading_connector/test_unordered_load_traffic.py::test_unordered_load_starts_after_overlapping_stores[mamba-on_preemption-True]
+FAILED tests/v1/kv_connector/unit/test_multi_connector.py::test_peer_load_waits_only_for_the_store_it_overlaps[False-async]
+FAILED tests/v1/kv_connector/unit/test_multi_connector.py::test_peer_load_waits_only_for_the_store_it_overlaps[False-sync]
+FAILED tests/v1/kv_connector/unit/test_multi_connector.py::test_peer_load_waits_only_for_the_store_it_overlaps[True-async]
+FAILED tests/v1/kv_connector/unit/test_multi_connector.py::test_peer_load_waits_only_for_the_store_it_overlaps[True-sync]
+FAILED tests/v1/kv_connector/unit/test_multi_connector.py::test_peer_load_keeps_hybrid_eviction_order
+FAILED tests/v1/kv_connector/unit/test_multi_connector.py::test_cpu_offload_split_load_flushes_peer_suffix_and_resumes
+FAILED tests/v1/kv_connector/unit/test_multi_connector.py::test_cpu_offload_split_load_flushes_store_reused_only_by_peer_prefix
+19 failed, 2 passed in 12.65s
+
+=== draft ===
+tests/v1/kv_connector/unit/test_multi_connector.py:988: in test_peer_load_waits_only_for_the_store_it_overlaps
+    assert cpu.jobs_to_wait == (set() if load == "miss" else {stores[0][0]})
+E   assert set() == {0}
+tests/v1/kv_connector/unit/test_multi_connector.py:988: in test_peer_load_waits_only_for_the_store_it_overlaps
+    assert cpu.jobs_to_wait == (set() if load == "miss" else {stores[0][0]})
+E   assert {0, 1} == {0}
+tests/v1/kv_connector/unit/test_multi_connector.py:988: in test_peer_load_waits_only_for_the_store_it_overlaps
+    assert cpu.jobs_to_wait == (set() if load == "miss" else {stores[0][0]})
+E   assert set() == {0}
+FAILED tests/v1/kv_connector/unit/test_multi_connector.py::test_peer_load_waits_only_for_the_store_it_overlaps[False-sync]
+FAILED tests/v1/kv_connector/unit/test_multi_connector.py::test_peer_load_waits_only_for_the_store_it_overlaps[True-async]
+FAILED tests/v1/kv_connector/unit/test_multi_connector.py::test_peer_load_waits_only_for_the_store_it_overlaps[True-sync]
+3 failed, 18 passed in 15.77s
+
+=== wide-sync ===
+tests/v1/kv_connector/unit/test_multi_connector.py:988: in test_peer_load_waits_only_for_the_store_it_overlaps
+    assert cpu.jobs_to_wait == (set() if load == "miss" else {stores[0][0]})
+E   assert {0, 1} == {0}
+tests/v1/kv_connector/unit/test_multi_connector.py:988: in test_peer_load_waits_only_for_the_store_it_overlaps
+    assert cpu.jobs_to_wait == (set() if load == "miss" else {stores[0][0]})
+E   assert {0, 1} == {0}
+FAILED tests/v1/kv_connector/unit/test_multi_connector.py::test_peer_load_waits_only_for_the_store_it_overlaps[False-sync]
+FAILED tests/v1/kv_connector/unit/test_multi_connector.py::test_peer_load_waits_only_for_the_store_it_overlaps[True-sync]
+2 failed, 4 passed in 5.95s
+
+=== shared ===
+16 passed in 13.15s
+
+=== seed-0 ===
+12 passed in 10.00s
+
+=== seed-12345 ===
+12 passed in 10.62s
+
+=== probes-base ===
+tests/v1/kv_connector/unit/offloading_connector/test_lifecycle.py:212: in test_nixl_cannot_overwrite_a_pending_store
+    assert waits == conflicts
+E   assert set() == {0}
+tests/v1/kv_connector/unit/offloading_connector/test_lifecycle.py:212: in test_nixl_cannot_overwrite_a_pending_store
+    assert waits == conflicts
+E   assert set() == {0}
+tests/v1/kv_connector/unit/offloading_connector/test_lifecycle.py:212: in test_nixl_cannot_overwrite_a_pending_store
+    assert waits == conflicts
+E   assert set() == {0}
+tests/v1/kv_connector/unit/offloading_connector/test_lifecycle.py:212: in test_nixl_cannot_overwrite_a_pending_store
+    assert waits == conflicts
+E   assert set() == {0}
+tests/v1/kv_connector/unit/offloading_connector/test_lifecycle.py:212: in test_nixl_cannot_overwrite_a_pending_store
+    assert waits == conflicts
+E   assert set() == {0}
+tests/v1/kv_connector/unit/offloading_connector/test_lifecycle.py:212: in test_nixl_cannot_overwrite_a_pending_store
+    assert waits == conflicts
+E   assert set() == {0}
+tests/v1/kv_connector/unit/offloading_connector/test_lifecycle.py:212: in test_nixl_cannot_overwrite_a_pending_store
+    assert waits == conflicts
+E   assert set() == {0}
+tests/v1/kv_connector/unit/offloading_connector/test_lifecycle.py:212: in test_nixl_cannot_overwrite_a_pending_store
+    assert waits == conflicts
+E   assert set() == {0}
+tests/v1/kv_connector/unit/offloading_connector/test_lifecycle.py:212: in test_nixl_cannot_overwrite_a_pending_store
+    assert waits == conflicts
+E   assert set() == {0}
+tests/v1/kv_connector/unit/offloading_connector/test_lifecycle.py:212: in test_nixl_cannot_overwrite_a_pending_store
+    assert waits == conflicts
+E   assert set() == {0}
+tests/v1/kv_connector/unit/offloading_connector/test_lifecycle.py:212: in test_nixl_cannot_overwrite_a_pending_store
+    assert waits == conflicts
+E   assert set() == {0}
+tests/v1/kv_connector/unit/offloading_connector/test_lifecycle.py:212: in test_nixl_cannot_overwrite_a_pending_store
+    assert waits == conflicts
+E   assert set() == {0}
+tests/v1/kv_connector/unit/offloading_connector/test_deferred.py:192: in test_deferred_receive_and_pending_spill
+    assert waits == set(offload.store_jobs)
+E   assert set() == {0}
+tests/v1/kv_connector/unit/offloading_connector/test_deferred.py:192: in test_deferred_receive_and_pending_spill
+    assert waits == set(offload.store_jobs)
+E   assert set() == {0}
+tests/v1/kv_connector/unit/offloading_connector/test_deferred.py:192: in test_deferred_receive_and_pending_spill
+    assert waits == set(offload.store_jobs)
+E   assert set() == {0}
+tests/v1/kv_connector/unit/offloading_connector/test_deferred.py:192: in test_deferred_receive_and_pending_spill
+    assert waits == set(offload.store_jobs)
+E   assert set() == {0}
+FAILED tests/v1/kv_connector/unit/offloading_connector/test_lifecycle.py::test_nixl_cannot_overwrite_a_pending_store[NixlConnector-1-on_compute-finish]
+FAILED tests/v1/kv_connector/unit/offloading_connector/test_lifecycle.py::test_nixl_cannot_overwrite_a_pending_store[NixlConnector-1-on_compute-reset]
+FAILED tests/v1/kv_connector/unit/offloading_connector/test_lifecycle.py::test_nixl_cannot_overwrite_a_pending_store[NixlConnector-1-on_compute-preempt]
+FAILED tests/v1/kv_connector/unit/offloading_connector/test_lifecycle.py::test_nixl_cannot_overwrite_a_pending_store[NixlConnector-1-on_compute-resume]
+FAILED tests/v1/kv_connector/unit/offloading_connector/test_lifecycle.py::test_nixl_cannot_overwrite_a_pending_store[NixlConnector-1-on_preemption-preempt]
+FAILED tests/v1/kv_connector/unit/offloading_connector/test_lifecycle.py::test_nixl_cannot_overwrite_a_pending_store[NixlConnector-1-on_preemption-reset_spill]
+FAILED tests/v1/kv_connector/unit/offloading_connector/test_lifecycle.py::test_nixl_cannot_overwrite_a_pending_store[NixlPushConnector-0-on_compute-finish]
+FAILED tests/v1/kv_connector/unit/offloading_connector/test_lifecycle.py::test_nixl_cannot_overwrite_a_pending_store[NixlPushConnector-0-on_compute-reset]
+FAILED tests/v1/kv_connector/unit/offloading_connector/test_lifecycle.py::test_nixl_cannot_overwrite_a_pending_store[NixlPushConnector-0-on_compute-preempt]
+FAILED tests/v1/kv_connector/unit/offloading_connector/test_lifecycle.py::test_nixl_cannot_overwrite_a_pending_store[NixlPushConnector-0-on_compute-resume]
+FAILED tests/v1/kv_connector/unit/offloading_connector/test_lifecycle.py::test_nixl_cannot_overwrite_a_pending_store[NixlPushConnector-0-on_preemption-preempt]
+FAILED tests/v1/kv_connector/unit/offloading_connector/test_lifecycle.py::test_nixl_cannot_overwrite_a_pending_store[NixlPushConnector-0-on_preemption-reset_spill]
+FAILED tests/v1/kv_connector/unit/offloading_connector/test_deferred.py::test_deferred_receive_and_pending_spill[NixlConnector-spill]
+FAILED tests/v1/kv_connector/unit/offloading_connector/test_deferred.py::test_deferred_receive_and_pending_spill[NixlConnector-abort]
+FAILED tests/v1/kv_connector/unit/offloading_connector/test_deferred.py::test_deferred_receive_and_pending_spill[NixlPushConnector-spill]
+FAILED tests/v1/kv_connector/unit/offloading_connector/test_deferred.py::test_deferred_receive_and_pending_spill[NixlPushConnector-abort]
+16 failed, 6 passed in 10.84s
+
+=== probes-draft ===
+22 passed in 10.55s
+
+=== probes-candidate ===
+22 passed in 20.45s

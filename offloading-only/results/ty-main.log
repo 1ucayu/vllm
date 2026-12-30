@@ -1,0 +1,2 @@
+vllm/distributed/kv_transfer/kv_connector/v1/offloading/worker.py:139:48: error[invalid-argument-type] Argument to function `derive_canonical_mappings` is incorrect: Expected `dict[str, Tensor | list[Tensor]]`, found `KVCacheViews`
+Found 1 diagnostic
