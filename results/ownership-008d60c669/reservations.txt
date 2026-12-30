@@ -1,0 +1,15 @@
+=== 06dbb76cfb ===
+OBSERVATION {"case": "test_read_only_preemption_does_not_block_nixl", "step": 1, "free_blocks": 0, "statuses": {"id-1": "RUNNING"}, "reservations": {}}
+OBSERVATION {"case": "test_read_only_preemption_does_not_block_nixl", "step": 2, "free_blocks": 4, "statuses": {"id-1": "PREEMPTED", "id-2": "WAITING"}, "reservations": {}}
+OBSERVATION {"case": "test_store_hold_does_not_inflate_parked_swa_reservation", "step": 1, "free_blocks": 59, "statuses": {"id-1": "RUNNING"}, "reservations": {}}
+OBSERVATION {"case": "test_store_hold_does_not_inflate_parked_swa_reservation", "step": 2, "free_blocks": 58, "statuses": {"id-2": "WAITING_FOR_REMOTE_KVS"}, "reservations": {"id-2": {"cached": 22, "fresh": 21, "blocks": [[1, 2, 5], [0, 4, 6]]}}}
+OBSERVATION {"case": "test_store_hold_does_not_inflate_parked_swa_reservation", "step": 3, "free_blocks": 23, "statuses": {"id-2": "WAITING_FOR_REMOTE_KVS", "id-3": "WAITING"}, "reservations": {"id-2": {"cached": 22, "fresh": 21, "blocks": [[1, 2, 5], [0, 4, 6]]}}}
+2 failed, 1 deselected in 3.00s
+
+=== 008d60c669 ===
+OBSERVATION {"case": "test_read_only_preemption_does_not_block_nixl", "step": 1, "free_blocks": 0, "statuses": {"id-1": "RUNNING"}, "reservations": {}}
+OBSERVATION {"case": "test_read_only_preemption_does_not_block_nixl", "step": 2, "free_blocks": 0, "statuses": {"id-1": "PREEMPTED", "id-2": "WAITING_FOR_REMOTE_KVS"}, "reservations": {"id-2": {"cached": 0, "fresh": 0, "blocks": [[1, 2, 3, 4]]}}}
+OBSERVATION {"case": "test_store_hold_does_not_inflate_parked_swa_reservation", "step": 1, "free_blocks": 59, "statuses": {"id-1": "RUNNING"}, "reservations": {}}
+OBSERVATION {"case": "test_store_hold_does_not_inflate_parked_swa_reservation", "step": 2, "free_blocks": 58, "statuses": {"id-2": "WAITING_FOR_REMOTE_KVS"}, "reservations": {"id-2": {"cached": 21, "fresh": 21, "blocks": [[1, 2, 5], [0, 4, 6]]}}}
+OBSERVATION {"case": "test_store_hold_does_not_inflate_parked_swa_reservation", "step": 3, "free_blocks": 21, "statuses": {"id-2": "WAITING_FOR_REMOTE_KVS", "id-3": "WAITING_FOR_REMOTE_KVS"}, "reservations": {"id-2": {"cached": 21, "fresh": 21, "blocks": [[1, 2, 5], [0, 4, 6]]}, "id-3": {"cached": 0, "fresh": 0, "blocks": [[42], [43]]}}}
+3 passed in 2.84s

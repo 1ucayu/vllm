@@ -1,0 +1,13 @@
+=== 06dbb76cfb ===
+RESULT NixlConnector read WAITING
+RESULT NixlConnector initializing WAITING
+RESULT NixlPushConnector read WAITING
+RESULT NixlPushConnector initializing WAITING
+4 failed in 16.54s
+
+=== 008d60c669 ===
+RESULT NixlConnector read WAITING_FOR_REMOTE_KVS
+RESULT NixlConnector initializing WAITING_FOR_REMOTE_KVS
+RESULT NixlPushConnector read WAITING_FOR_REMOTE_KVS
+RESULT NixlPushConnector initializing WAITING_FOR_REMOTE_KVS
+4 passed in 2.96s

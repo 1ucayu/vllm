@@ -188,6 +188,91 @@ cp "$bundle/experiments/deferred_check.py" "$probe"
 # f43830ee32   4 passed in 4.01s
 ```
 
+### Partial finish drain
+
+The [next review](https://github.com/vllm-project/vllm/pull/78797#discussion_r5093830904) concerns a writer that finishes with only two of its four chunks stored. A three-chunk CPU cache holds a seed and the writer's first two chunks. The drain can evict the seed for one more chunk. While a decode is in flight, HiSparse defers the receive's allocation callback.
+
+On [f43830ee32](https://github.com/vllm-project/vllm/commit/f43830ee32763a892e28a9b0a0ece2cc6f8393be), a three-block receive got `[1, 4, 5]` and a five-block receive got `[1, 2, 3, 4, 5]`. Both took blocks 4 and 5 from the unstored tail. [06dbb76cfb](https://github.com/vllm-project/vllm/commit/06dbb76cfba6d517beb880e46af558753a484683) protects the tail before allocation. The small receive can use the three remaining blocks immediately. The large one waits, then proceeds after the third chunk is stored and the CPU cache declines the last chunk. These scheduler cases use the NIXL test wrapper and simulated worker reports.
+
+Copy the revised `test_scheduler.py` into a disposable checkout of `f43830ee32`, then run this command there and on `06dbb76cfb`. The [assertion excerpts](results/drain-06dbb76cfb/pytest.txt) include the two destination sets and the test summaries.
+
+```bash
+.venv/bin/python -m pytest -q --disable-warnings --tb=short \
+  tests/v1/kv_connector/unit/offloading_connector/test_scheduler.py::test_deferred_receive_during_partial_drain
+# f43830ee32   2 failed in 16.29s
+# 06dbb76cfb   2 passed in 3.95s
+```
+
+On an A100 PCIe 80 GB with the native wheel from `61a780da71`, 19 allocation cases failed on main and passed on `06dbb76cfb`. The PR passed 1,051 distinct repository cases, including 653 scheduler tests, 196 MultiConnector CPU cases, 104 worker and metadata cases, 79 retention cases, 18 deferred-free tests and the Qwen cancellation test. The earlier Llama run is counted only in the commits on which it ran. The [16 ordering checks](results/drain-06dbb76cfb/waiting-order.txt) and four HiSparse diagnostics also passed.
+
+The independent CUDA writer recorded 60/80 bad backups on [main](results/drain-06dbb76cfb/cuda-base.json) and 0/80 on [the PR](results/drain-06dbb76cfb/cuda-candidate.json). Both trees passed all 40 controls, and the [resumed-writer probe](results/drain-06dbb76cfb/resume.json) passed all 20 cases on the PR.
+
+Use `phase=cuda`, `base=61a780da7105ca6720080773c1aa3f5762691549` and `head=06dbb76cfba6d517beb880e46af558753a484683` in [Reproduce](#reproduce). To include the two new cases, add `"$unit/offloading_connector/test_scheduler.py::test_deferred_receive_during_partial_drain"` to the launcher's `targets` array. The additional core selection is run in the PR tree.
+
+```bash
+.venv/bin/python -m pytest -q --disable-warnings --tb=short tests/v1/core/test_deferred_block_free.py
+# 18 passed in 13.11s
+```
+
+### Disabled stores
+
+A read-only connector or a worker still initializing has no store to submit. In the [admission check](experiments/gating_check.py), a finished writer released four blocks, no store existed and the incoming receive needed all four. On `06dbb76cfb`, both Pull and Push waited in both configurations. [The guard](https://github.com/vllm-project/vllm/commit/008d60c669cb6b11eb2552ee114d2858803126ba) uses the same readiness and write-access conditions as store submission. Existing job sources stay protected. All four receives obtained the blocks on the first attempt.
+
+Run this from disposable checkouts of each revision, with `bundle` set to the absolute path of this snapshot. The [test output](results/ownership-008d60c669/gating.txt) shows each request's state.
+
+```bash
+probe=tests/v1/kv_connector/unit/offloading_connector/test_gating_check.py
+cp "$bundle/experiments/gating_check.py" "$probe"
+.venv/bin/python -m pytest -s -q --disable-warnings --tb=short "$probe"
+# 06dbb76cfb   4 failed in 16.54s
+# 008d60c669   4 passed in 2.96s
+```
+
+### Temporary references and parked reservations
+
+The [scheduler traces](results/ownership-008d60c669/reservations.txt) cover two cases on an A100 SXM4 40 GB. In the first, a synchronous CPU load updates preemption tracking. After the GPU cache reset, the read-only connector on `06dbb76cfb` held all four free blocks during admission. On `008d60c669`, the higher-priority NIXL reader received blocks 1–4 immediately.
+
+In the second, the first remote receive shares a cached sliding-window prefix with a pending store. After that step, the previous version had cached a 22-block reservation while recomputation gave 21. With 23 free blocks a later two-block receive waited. The update counts step holds in physical liveness and excludes them from the ownership estimate. The cached and recomputed values both equal 21, so the second receive fits and leaves 21 blocks free.
+
+Copy the revised scheduler tests into a temporary checkout of `06dbb76cfb`. In both trees, run the two named tests using the same Python environment. The prior checkout failed at both reader-status assertions. The new checkout passed.
+
+```bash
+.venv/bin/python -m pytest -q --disable-warnings --tb=short \
+  tests/v1/kv_connector/unit/offloading_connector/test_scheduler.py::test_read_only_preemption_does_not_block_nixl \
+  tests/v1/kv_connector/unit/offloading_connector/test_scheduler.py::test_store_hold_does_not_inflate_parked_swa_reservation
+# 06dbb76cfb   2 failed in 18.28s
+# 008d60c669   2 passed in 3.94s
+```
+
+The [trace probe](experiments/step_hold_check.py) observes the end of each scheduler call. On the newer checkout it also checks nested holds, two distinct owners and early exit by exception. In each disposable checkout, set `bundle` to this snapshot's absolute path.
+
+```bash
+probe=tests/v1/kv_connector/unit/offloading_connector/test_step_hold_check.py
+cp "$bundle/experiments/step_hold_check.py" "$probe"
+# Run only test_trace on the earlier checkout.
+.venv/bin/python -m pytest -q -s --disable-warnings --tb=short "$probe" -k test_trace
+# Run all three checks on the revised checkout.
+.venv/bin/python -m pytest -q -s --disable-warnings --tb=short "$probe"
+```
+
+The [full test selection](results/ownership-008d60c669/pytest.txt) passed 1,302 distinct repository cases on [008d60c669](https://github.com/vllm-project/vllm/commit/008d60c669cb6b11eb2552ee114d2858803126ba). The total counts each JUnit class and test name once. It includes 655 scheduler cases, 196 MultiConnector CPU cases, 104 worker and metadata cases, 79 retention cases, 18 deferred-free cases, 241 core and remote-prefill cases, 8 prefix-cache cases and the Qwen cancellation test. The two review regressions are part of the scheduler suite. The earlier Llama event test is reported with the revisions tested. The [16 scheduling traces](results/ownership-008d60c669/waiting-order.txt), four HiSparse cases, four disabled-store controls, two traced repeats and one nested-hold check are separate.
+
+The single-GPU forced-reuse check recorded 39/40 and 40/40 bad backups on [main](results/ownership-008d60c669/cuda-base.json) without and with injected delay. The [PR](results/ownership-008d60c669/cuda-candidate.json) passed all 80 trials, both trees passed the 40 controls, and [20 resumed-writer trials](results/ownership-008d60c669/resume.json) passed on the PR. This is an independent CUDA writer on one device. See the original NIXL runs above for inter-device transfers.
+
+Use the same launcher settings as the partial finish drain check, with `head=008d60c669cb6b11eb2552ee114d2858803126ba`. The 19 allocation cases failed on main and passed on the PR. On the PR, run the following additional selections.
+
+```bash
+.venv/bin/python -m pytest -q --disable-warnings --tb=short \
+  tests/v1/core/test_single_type_kv_cache_manager.py \
+  tests/v1/core/test_kv_cache_utils.py \
+  tests/v1/kv_connector/unit/test_remote_prefill_lifecycle.py
+# 241 passed in 121.05s (0:02:01)
+.venv/bin/python -m pytest -q --disable-warnings --tb=short \
+  tests/v1/core/test_prefix_caching.py \
+  -k 'can_fit_full_sequence or test_kv_cache_manager_encapsulation_helpers or recycling'
+# 8 passed, 314 deselected in 5.58s
+```
+
 ## How to read the results
 
 - **Single GPU.** [stream_probe.py](experiments/stream_probe.py) takes the destination IDs selected by the NIXL scheduler, then writes the test pattern on an independent CUDA stream. The store runs through the native GPU-to-CPU worker. Each version has six cases, two child orders, five repetitions, and two delay settings. A trial fails byte comparison when `wrong_source_ids` is nonempty. The spare capacity and ordered writer cases are controls. The NIXL library transport is simulated in this probe.
@@ -210,7 +295,7 @@ trial=$(mktemp -d)
 base=ff595acadf72f8c64e1b7355431aab25bb09d2fc
 head=cda48c8b31ad59c997eb693f746cced2ba84f39d
 git init -q "$trial/repo"
-git -C "$trial/repo" fetch --depth=4 --no-tags https://github.com/1ucayu/vllm.git "$head"
+git -C "$trial/repo" fetch --depth=6 --no-tags https://github.com/1ucayu/vllm.git "$head"
 git -C "$trial/repo" archive --format=tar.gz --output="$trial/upstream.tar.gz" "$base"
 git -C "$trial/repo" diff --name-only "$base" "$head" > "$trial/changed.txt"
 git -C "$trial/repo" diff "$base" "$head" > "$trial/change.patch"
