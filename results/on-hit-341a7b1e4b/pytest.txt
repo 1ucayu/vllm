@@ -1,0 +1,199 @@
+=== eviction-offer-order ===
+tests/v1/kv_connector/unit/offloading_connector/test_scheduler.py:4242: in test_store_hold_preserves_cached_prefix_on_eviction
+    assert manager.get_computed_blocks(probe)[1] == 15 * 4
+E   assert 28 == (15 * 4)
+tests/v1/kv_connector/unit/offloading_connector/test_scheduler.py:4242: in test_store_hold_preserves_cached_prefix_on_eviction
+    assert manager.get_computed_blocks(probe)[1] == 15 * 4
+E   assert 12 == (15 * 4)
+FAILED tests/v1/kv_connector/unit/offloading_connector/test_scheduler.py::test_store_hold_preserves_cached_prefix_on_eviction[True-16]
+FAILED tests/v1/kv_connector/unit/offloading_connector/test_scheduler.py::test_store_hold_preserves_cached_prefix_on_eviction[True-12]
+2 failed, 1 passed in 48.34s
+
+=== eviction-skip-drain ===
+tests/v1/kv_connector/unit/offloading_connector/test_scheduler.py:4233: in test_store_hold_preserves_cached_prefix_on_eviction
+    assert reader.status == RequestStatus.WAITING
+E   assert <RequestStatus.WAITING_FOR_REMOTE_KVS: 3> == <RequestStatus.WAITING: 1>
+E    +  where <RequestStatus.WAITING_FOR_REMOTE_KVS: 3> = <vllm.v1.request.Request object at 0x72b787c72210>.status
+E    +  and   <RequestStatus.WAITING: 1> = RequestStatus.WAITING
+FAILED tests/v1/kv_connector/unit/offloading_connector/test_scheduler.py::test_store_hold_preserves_cached_prefix_on_eviction[True-12]
+1 failed, 2 passed in 5.04s
+
+=== eviction-candidate ===
+3 passed in 4.34s
+
+=== layout-base ===
+10 passed in 6.96s
+
+=== layout-offer-order ===
+10 passed in 5.62s
+
+=== layout-skip-drain ===
+10 passed in 5.19s
+
+=== layout-candidate ===
+10 passed in 6.48s
+
+=== on-hit ===
+42 passed in 42.08s
+
+=== trace-candidate ===
+3 passed in 3.26s
+
+=== gate ===
+4 passed in 3.13s
+
+=== deferred ===
+4 passed in 3.11s
+
+=== before ===
+tests/v1/kv_connector/unit/offloading_connector/test_scheduler.py:4166: in test_nixl_cannot_overwrite_a_pending_store
+    assert reader.request_id not in nixl.reqs_to_recv
+E   AssertionError: assert 'id-2' not in {'id-2': ReqMeta(local_block_ids=([1, 2, 3, 4],), local_physical_block_ids=([1, 2, 3, 4],), tp_size=1, dcp_size=1, loc...okens=None, registration_generation=0), remote_block_size=None, pp_size=1, awaiting_kvs=True, covered_sub_blocks=None)}
+E    +  where 'id-2' = <vllm.v1.request.Request object at 0x72909a52bb10>.request_id
+E    +  and   {'id-2': ReqMeta(local_block_ids=([1, 2, 3, 4],), local_physical_block_ids=([1, 2, 3, 4],), tp_size=1, dcp_size=1, loc...okens=None, registration_generation=0), remote_block_size=None, pp_size=1, awaiting_kvs=True, covered_sub_blocks=None)} = <vllm.distributed.kv_transfer.kv_connector.v1.nixl.metadata.NixlConnectorMetadata object at 0x72909a5dc050>.reqs_to_recv
+tests/v1/kv_connector/unit/offloading_connector/test_scheduler.py:4166: in test_nixl_cannot_overwrite_a_pending_store
+    assert reader.request_id not in nixl.reqs_to_recv
+E   AssertionError: assert 'id-2' not in {'id-2': ReqMeta(local_block_ids=([1, 2, 3, 4],), local_physical_block_ids=([1, 2, 3, 4],), tp_size=1, dcp_size=1, loc...okens=None, registration_generation=0), remote_block_size=None, pp_size=1, awaiting_kvs=True, covered_sub_blocks=None)}
+E    +  where 'id-2' = <vllm.v1.request.Request object at 0x72909a31ee90>.request_id
+E    +  and   {'id-2': ReqMeta(local_block_ids=([1, 2, 3, 4],), local_physical_block_ids=([1, 2, 3, 4],), tp_size=1, dcp_size=1, loc...okens=None, registration_generation=0), remote_block_size=None, pp_size=1, awaiting_kvs=True, covered_sub_blocks=None)} = <vllm.distributed.kv_transfer.kv_connector.v1.nixl.metadata.NixlConnectorMetadata object at 0x72909a3f0e90>.reqs_to_recv
+tests/v1/kv_connector/unit/offloading_connector/test_scheduler.py:4166: in test_nixl_cannot_overwrite_a_pending_store
+    assert reader.request_id not in nixl.reqs_to_recv
+E   AssertionError: assert 'id-2' not in {'id-2': ReqMeta(local_block_ids=([1, 2, 3, 4],), local_physical_block_ids=([1, 2, 3, 4],), tp_size=1, dcp_size=1, loc...okens=None, registration_generation=0), remote_block_size=None, pp_size=1, awaiting_kvs=True, covered_sub_blocks=None)}
+E    +  where 'id-2' = <vllm.v1.request.Request object at 0x72909a333390>.request_id
+E    +  and   {'id-2': ReqMeta(local_block_ids=([1, 2, 3, 4],), local_physical_block_ids=([1, 2, 3, 4],), tp_size=1, dcp_size=1, loc...okens=None, registration_generation=0), remote_block_size=None, pp_size=1, awaiting_kvs=True, covered_sub_blocks=None)} = <vllm.distributed.kv_transfer.kv_connector.v1.nixl.metadata.NixlConnectorMetadata object at 0x72909a5a89e0>.reqs_to_recv
+tests/v1/kv_connector/unit/offloading_connector/test_scheduler.py:4166: in test_nixl_cannot_overwrite_a_pending_store
+    assert reader.request_id not in nixl.reqs_to_recv
+E   AssertionError: assert 'id-2' not in {'id-2': ReqMeta(local_block_ids=([1, 2, 3, 4],), local_physical_block_ids=([1, 2, 3, 4],), tp_size=1, dcp_size=1, loc...okens=None, registration_generation=0), remote_block_size=None, pp_size=1, awaiting_kvs=True, covered_sub_blocks=None)}
+E    +  where 'id-2' = <vllm.v1.request.Request object at 0x72909a333ed0>.request_id
+E    +  and   {'id-2': ReqMeta(local_block_ids=([1, 2, 3, 4],), local_physical_block_ids=([1, 2, 3, 4],), tp_size=1, dcp_size=1, loc...okens=None, registration_generation=0), remote_block_size=None, pp_size=1, awaiting_kvs=True, covered_sub_blocks=None)} = <vllm.distributed.kv_transfer.kv_connector.v1.nixl.metadata.NixlConnectorMetadata object at 0x72909a320950>.reqs_to_recv
+tests/v1/kv_connector/unit/offloading_connector/test_scheduler.py:4166: in test_nixl_cannot_overwrite_a_pending_store
+    assert reader.request_id not in nixl.reqs_to_recv
+E   AssertionError: assert 'id-2' not in {'id-2': ReqMeta(local_block_ids=([1, 2, 3, 4],), local_physical_block_ids=([1, 2, 3, 4],), tp_size=1, dcp_size=1, loc...okens=None, registration_generation=0), remote_block_size=None, pp_size=1, awaiting_kvs=True, covered_sub_blocks=None)}
+E    +  where 'id-2' = <vllm.v1.request.Request object at 0x72909a52ad50>.request_id
+E    +  and   {'id-2': ReqMeta(local_block_ids=([1, 2, 3, 4],), local_physical_block_ids=([1, 2, 3, 4],), tp_size=1, dcp_size=1, loc...okens=None, registration_generation=0), remote_block_size=None, pp_size=1, awaiting_kvs=True, covered_sub_blocks=None)} = <vllm.distributed.kv_transfer.kv_connector.v1.nixl.metadata.NixlConnectorMetadata object at 0x72909a30c410>.reqs_to_recv
+tests/v1/kv_connector/unit/offloading_connector/test_scheduler.py:4154: in test_nixl_cannot_overwrite_a_pending_store
+    assert reader.status == RequestStatus.WAITING
+E   assert <RequestStatus.WAITING_FOR_REMOTE_KVS: 3> == <RequestStatus.WAITING: 1>
+E    +  where <RequestStatus.WAITING_FOR_REMOTE_KVS: 3> = <vllm.v1.request.Request object at 0x72909a333ed0>.status
+E    +  and   <RequestStatus.WAITING: 1> = RequestStatus.WAITING
+tests/v1/kv_connector/unit/offloading_connector/test_scheduler.py:4154: in test_nixl_cannot_overwrite_a_pending_store
+    assert reader.status == RequestStatus.WAITING
+E   assert <RequestStatus.WAITING_FOR_REMOTE_KVS: 3> == <RequestStatus.WAITING: 1>
+E    +  where <RequestStatus.WAITING_FOR_REMOTE_KVS: 3> = <vllm.v1.request.Request object at 0x72909a52bb10>.status
+E    +  and   <RequestStatus.WAITING: 1> = RequestStatus.WAITING
+tests/v1/kv_connector/unit/offloading_connector/test_scheduler.py:4166: in test_nixl_cannot_overwrite_a_pending_store
+    assert reader.request_id not in nixl.reqs_to_recv
+E   AssertionError: assert 'id-2' not in {'id-2': ReqMeta(local_block_ids=([1, 2, 3, 4],), local_physical_block_ids=([1, 2, 3, 4],), tp_size=1, dcp_size=1, loc...kens=None, registration_generation=0), remote_block_size=None, pp_size=1, awaiting_kvs=False, covered_sub_blocks=None)}
+E    +  where 'id-2' = <vllm.v1.request.Request object at 0x72909a5dfc50>.request_id
+E    +  and   {'id-2': ReqMeta(local_block_ids=([1, 2, 3, 4],), local_physical_block_ids=([1, 2, 3, 4],), tp_size=1, dcp_size=1, loc...kens=None, registration_generation=0), remote_block_size=None, pp_size=1, awaiting_kvs=False, covered_sub_blocks=None)} = <vllm.distributed.kv_transfer.kv_connector.v1.nixl.metadata.NixlConnectorMetadata object at 0x72909a3801b0>.reqs_to_recv
+tests/v1/kv_connector/unit/offloading_connector/test_scheduler.py:4166: in test_nixl_cannot_overwrite_a_pending_store
+    assert reader.request_id not in nixl.reqs_to_recv
+E   AssertionError: assert 'id-2' not in {'id-2': ReqMeta(local_block_ids=([1, 2, 3, 4],), local_physical_block_ids=([1, 2, 3, 4],), tp_size=1, dcp_size=1, loc...kens=None, registration_generation=0), remote_block_size=None, pp_size=1, awaiting_kvs=False, covered_sub_blocks=None)}
+E    +  where 'id-2' = <vllm.v1.request.Request object at 0x72909a52b610>.request_id
+E    +  and   {'id-2': ReqMeta(local_block_ids=([1, 2, 3, 4],), local_physical_block_ids=([1, 2, 3, 4],), tp_size=1, dcp_size=1, loc...kens=None, registration_generation=0), remote_block_size=None, pp_size=1, awaiting_kvs=False, covered_sub_blocks=None)} = <vllm.distributed.kv_transfer.kv_connector.v1.nixl.metadata.NixlConnectorMetadata object at 0x72909a380c00>.reqs_to_recv
+tests/v1/kv_connector/unit/offloading_connector/test_scheduler.py:4166: in test_nixl_cannot_overwrite_a_pending_store
+    assert reader.request_id not in nixl.reqs_to_recv
+E   AssertionError: assert 'id-2' not in {'id-2': ReqMeta(local_block_ids=([1, 2, 3, 4],), local_physical_block_ids=([1, 2, 3, 4],), tp_size=1, dcp_size=1, loc...kens=None, registration_generation=0), remote_block_size=None, pp_size=1, awaiting_kvs=False, covered_sub_blocks=None)}
+E    +  where 'id-2' = <vllm.v1.request.Request object at 0x72909a333c50>.request_id
+E    +  and   {'id-2': ReqMeta(local_block_ids=([1, 2, 3, 4],), local_physical_block_ids=([1, 2, 3, 4],), tp_size=1, dcp_size=1, loc...kens=None, registration_generation=0), remote_block_size=None, pp_size=1, awaiting_kvs=False, covered_sub_blocks=None)} = <vllm.distributed.kv_transfer.kv_connector.v1.nixl.metadata.NixlConnectorMetadata object at 0x72909a380e10>.reqs_to_recv
+tests/v1/kv_connector/unit/offloading_connector/test_scheduler.py:4166: in test_nixl_cannot_overwrite_a_pending_store
+    assert reader.request_id not in nixl.reqs_to_recv
+E   AssertionError: assert 'id-2' not in {'id-2': ReqMeta(local_block_ids=([1, 2, 3, 4],), local_physical_block_ids=([1, 2, 3, 4],), tp_size=1, dcp_size=1, loc...kens=None, registration_generation=0), remote_block_size=None, pp_size=1, awaiting_kvs=False, covered_sub_blocks=None)}
+E    +  where 'id-2' = <vllm.v1.request.Request object at 0x72909a52aad0>.request_id
+E    +  and   {'id-2': ReqMeta(local_block_ids=([1, 2, 3, 4],), local_physical_block_ids=([1, 2, 3, 4],), tp_size=1, dcp_size=1, loc...kens=None, registration_generation=0), remote_block_size=None, pp_size=1, awaiting_kvs=False, covered_sub_blocks=None)} = <vllm.distributed.kv_transfer.kv_connector.v1.nixl.metadata.NixlConnectorMetadata object at 0x72909a381b20>.reqs_to_recv
+tests/v1/kv_connector/unit/offloading_connector/test_scheduler.py:4166: in test_nixl_cannot_overwrite_a_pending_store
+    assert reader.request_id not in nixl.reqs_to_recv
+E   AssertionError: assert 'id-2' not in {'id-2': ReqMeta(local_block_ids=([1, 2, 3, 4],), local_physical_block_ids=([1, 2, 3, 4],), tp_size=1, dcp_size=1, loc...kens=None, registration_generation=0), remote_block_size=None, pp_size=1, awaiting_kvs=False, covered_sub_blocks=None)}
+E    +  where 'id-2' = <vllm.v1.request.Request object at 0x7290a9101a90>.request_id
+E    +  and   {'id-2': ReqMeta(local_block_ids=([1, 2, 3, 4],), local_physical_block_ids=([1, 2, 3, 4],), tp_size=1, dcp_size=1, loc...kens=None, registration_generation=0), remote_block_size=None, pp_size=1, awaiting_kvs=False, covered_sub_blocks=None)} = <vllm.distributed.kv_transfer.kv_connector.v1.nixl.metadata.NixlConnectorMetadata object at 0x72909a380260>.reqs_to_recv
+tests/v1/kv_connector/unit/offloading_connector/test_scheduler.py:4154: in test_nixl_cannot_overwrite_a_pending_store
+    assert reader.status == RequestStatus.WAITING
+E   assert <RequestStatus.WAITING_FOR_REMOTE_KVS: 3> == <RequestStatus.WAITING: 1>
+E    +  where <RequestStatus.WAITING_FOR_REMOTE_KVS: 3> = <vllm.v1.request.Request object at 0x72909a52b610>.status
+E    +  and   <RequestStatus.WAITING: 1> = RequestStatus.WAITING
+tests/v1/kv_connector/unit/offloading_connector/test_scheduler.py:4154: in test_nixl_cannot_overwrite_a_pending_store
+    assert reader.status == RequestStatus.WAITING
+E   assert <RequestStatus.WAITING_FOR_REMOTE_KVS: 3> == <RequestStatus.WAITING: 1>
+E    +  where <RequestStatus.WAITING_FOR_REMOTE_KVS: 3> = <vllm.v1.request.Request object at 0x72909a5dfed0>.status
+E    +  and   <RequestStatus.WAITING: 1> = RequestStatus.WAITING
+tests/v1/kv_connector/unit/offloading_connector/test_scheduler.py:8143: in test_deferred_receive_during_partial_drain
+    assert set(targets).isdisjoint(source[2:])
+E   assert False
+E    +  where False = <built-in method isdisjoint of set object at 0x7290a8c5c120>([4, 5])
+E    +    where <built-in method isdisjoint of set object at 0x7290a8c5c120> = {1, 4, 5}.isdisjoint
+E    +      where {1, 4, 5} = set([1, 4, 5])
+tests/v1/kv_connector/unit/offloading_connector/test_scheduler.py:8143: in test_deferred_receive_during_partial_drain
+    assert set(targets).isdisjoint(source[2:])
+E   assert False
+E    +  where False = <built-in method isdisjoint of set object at 0x7290a8b849e0>([4, 5])
+E    +    where <built-in method isdisjoint of set object at 0x7290a8b849e0> = {1, 2, 3, 4, 5}.isdisjoint
+E    +      where {1, 2, 3, 4, 5} = set([1, 2, 3, 4, 5])
+tests/v1/kv_connector/unit/test_multi_connector.py:916: in test_unordered_split_load_waits_for_pending_store
+    assert req.status == RequestStatus.WAITING
+E   assert <RequestStatus.WAITING_FOR_REMOTE_KVS: 3> == <RequestStatus.WAITING: 1>
+E    +  where <RequestStatus.WAITING_FOR_REMOTE_KVS: 3> = <vllm.v1.request.Request object at 0x72909a331090>.status
+E    +  and   <RequestStatus.WAITING: 1> = RequestStatus.WAITING
+tests/v1/kv_connector/unit/test_multi_connector.py:916: in test_unordered_split_load_waits_for_pending_store
+    assert req.status == RequestStatus.WAITING
+E   assert <RequestStatus.WAITING_FOR_REMOTE_KVS: 3> == <RequestStatus.WAITING: 1>
+E    +  where <RequestStatus.WAITING_FOR_REMOTE_KVS: 3> = <vllm.v1.request.Request object at 0x7290a9101a90>.status
+E    +  and   <RequestStatus.WAITING: 1> = RequestStatus.WAITING
+tests/v1/kv_connector/unit/test_multi_connector.py:1574: in test_unordered_receive_cannot_take_a_queued_store_source
+    assert scheduler.kv_cache_manager.get_block_ids(reader) == ([],)
+E   assert ([2, 3, 4, 5],) == ([],)
+E
+E     At index 0 diff: [2, 3, 4, 5] != []
+E     Use -v to get more diff
+FAILED tests/v1/kv_connector/unit/offloading_connector/test_scheduler.py::test_nixl_cannot_overwrite_a_pending_store[NixlConnector-1-on_compute-finish]
+FAILED tests/v1/kv_connector/unit/offloading_connector/test_scheduler.py::test_nixl_cannot_overwrite_a_pending_store[NixlConnector-1-on_compute-reset]
+FAILED tests/v1/kv_connector/unit/offloading_connector/test_scheduler.py::test_nixl_cannot_overwrite_a_pending_store[NixlConnector-1-on_compute-preempt]
+FAILED tests/v1/kv_connector/unit/offloading_connector/test_scheduler.py::test_nixl_cannot_overwrite_a_pending_store[NixlConnector-1-on_compute-resume]
+FAILED tests/v1/kv_connector/unit/offloading_connector/test_scheduler.py::test_nixl_cannot_overwrite_a_pending_store[NixlConnector-1-on_preemption-preempt]
+FAILED tests/v1/kv_connector/unit/offloading_connector/test_scheduler.py::test_nixl_cannot_overwrite_a_pending_store[NixlConnector-1-on_preemption-reset_spill]
+FAILED tests/v1/kv_connector/unit/offloading_connector/test_scheduler.py::test_nixl_cannot_overwrite_a_pending_store[NixlConnector-1-on_preemption-abort_spill]
+FAILED tests/v1/kv_connector/unit/offloading_connector/test_scheduler.py::test_nixl_cannot_overwrite_a_pending_store[NixlPushConnector-0-on_compute-finish]
+FAILED tests/v1/kv_connector/unit/offloading_connector/test_scheduler.py::test_nixl_cannot_overwrite_a_pending_store[NixlPushConnector-0-on_compute-reset]
+FAILED tests/v1/kv_connector/unit/offloading_connector/test_scheduler.py::test_nixl_cannot_overwrite_a_pending_store[NixlPushConnector-0-on_compute-preempt]
+FAILED tests/v1/kv_connector/unit/offloading_connector/test_scheduler.py::test_nixl_cannot_overwrite_a_pending_store[NixlPushConnector-0-on_compute-resume]
+FAILED tests/v1/kv_connector/unit/offloading_connector/test_scheduler.py::test_nixl_cannot_overwrite_a_pending_store[NixlPushConnector-0-on_preemption-preempt]
+FAILED tests/v1/kv_connector/unit/offloading_connector/test_scheduler.py::test_nixl_cannot_overwrite_a_pending_store[NixlPushConnector-0-on_preemption-reset_spill]
+FAILED tests/v1/kv_connector/unit/offloading_connector/test_scheduler.py::test_nixl_cannot_overwrite_a_pending_store[NixlPushConnector-0-on_preemption-abort_spill]
+FAILED tests/v1/kv_connector/unit/offloading_connector/test_scheduler.py::test_deferred_receive_during_partial_drain[3]
+FAILED tests/v1/kv_connector/unit/offloading_connector/test_scheduler.py::test_deferred_receive_during_partial_drain[5]
+FAILED tests/v1/kv_connector/unit/test_multi_connector.py::test_unordered_split_load_waits_for_pending_store[0]
+FAILED tests/v1/kv_connector/unit/test_multi_connector.py::test_unordered_split_load_waits_for_pending_store[1]
+FAILED tests/v1/kv_connector/unit/test_multi_connector.py::test_unordered_receive_cannot_take_a_queued_store_source
+19 failed, 32 warnings in 147.15s (0:02:27)
+
+=== after ===
+19 passed, 18 warnings in 26.19s
+
+=== ranges ===
+16 passed, 226 deselected in 10.35s
+
+=== worker ===
+105 passed, 18 warnings in 62.10s (0:01:02)
+
+=== multi ===
+196 passed, 46 deselected in 113.14s (0:01:53)
+
+=== scheduler ===
+660 passed in 360.07s (0:06:00)
+
+=== defer-core ===
+18 passed in 13.18s
+
+=== core ===
+241 passed in 125.80s (0:02:05)
+
+=== caps ===
+8 passed, 316 deselected in 5.82s
+
+=== retention ===
+81 passed in 41.68s
+
+=== order ===
+16 passed in 7.87s
+
+=== related ===
+392 passed in 199.62s (0:03:19)

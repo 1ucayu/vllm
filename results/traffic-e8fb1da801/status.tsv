@@ -1,0 +1,16 @@
+traffic-base	1	1
+traffic-disabled	1	1
+traffic-candidate	0	0
+seed-0	0	0
+seed-12345	0	0
+observed-disabled	1	1
+observed-candidate	0	0
+prefix	0	0
+before	1	1
+after	0	0
+cuda-base	0	0
+cuda-candidate	0	0
+types-traffic	0	0
+lint	0	0
+format	0	0
+types	0	0

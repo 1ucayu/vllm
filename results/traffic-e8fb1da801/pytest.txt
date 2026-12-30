@@ -1,0 +1,314 @@
+=== traffic-base ===
+tests/v1/kv_connector/unit/offloading_connector/test_unordered_load_traffic.py:253: in test_unordered_load_gets_no_block_a_store_still_reads
+    assert blocks.isdisjoint(read_by_stores), (step, request_id)
+E   AssertionError: (89, 'id-34')
+E   assert False
+E    +  where False = <built-in method isdisjoint of set object at 0x7706eaa6d0e0>({np.int32(6), np.int32(10), np.int32(11), np.int32(17), np.int32(18), np.int32(21)})
+E    +    where <built-in method isdisjoint of set object at 0x7706eaa6d0e0> = {10}.isdisjoint
+tests/v1/kv_connector/unit/offloading_connector/test_unordered_load_traffic.py:253: in test_unordered_load_gets_no_block_a_store_still_reads
+    assert blocks.isdisjoint(read_by_stores), (step, request_id)
+E   AssertionError: (65, 'id-22')
+E   assert False
+E    +  where False = <built-in method isdisjoint of set object at 0x7706eaa7f840>({np.int32(3), np.int32(4), np.int32(5), np.int32(7), np.int32(8), np.int32(9), ...})
+E    +    where <built-in method isdisjoint of set object at 0x7706eaa7f840> = {16, 17, 19, 20, 23, 25}.isdisjoint
+tests/v1/kv_connector/unit/offloading_connector/test_unordered_load_traffic.py:253: in test_unordered_load_gets_no_block_a_store_still_reads
+    assert blocks.isdisjoint(read_by_stores), (step, request_id)
+E   AssertionError: (78, 'id-28')
+E   assert False
+E    +  where False = <built-in method isdisjoint of set object at 0x7706eae659a0>({np.int32(6), np.int32(7), np.int32(11), np.int32(17), np.int32(18), np.int32(21), ...})
+E    +    where <built-in method isdisjoint of set object at 0x7706eae659a0> = {6, 7, 21}.isdisjoint
+tests/v1/kv_connector/unit/offloading_connector/test_unordered_load_traffic.py:253: in test_unordered_load_gets_no_block_a_store_still_reads
+    assert blocks.isdisjoint(read_by_stores), (step, request_id)
+E   AssertionError: (24, 'id-8')
+E   assert False
+E    +  where False = <built-in method isdisjoint of set object at 0x7706eaa7f5a0>({np.int32(16), np.int32(21), np.int32(22), np.int32(23)})
+E    +    where <built-in method isdisjoint of set object at 0x7706eaa7f5a0> = {11, 15, 21, 24}.isdisjoint
+tests/v1/kv_connector/unit/offloading_connector/test_unordered_load_traffic.py:253: in test_unordered_load_gets_no_block_a_store_still_reads
+    assert blocks.isdisjoint(read_by_stores), (step, request_id)
+E   AssertionError: (5, 'id-3')
+E   assert False
+E    +  where False = <built-in method isdisjoint of set object at 0x7706eae67220>({np.int32(1), np.int32(2), np.int32(3), np.int32(4), np.int32(5), np.int32(6), ...})
+E    +    where <built-in method isdisjoint of set object at 0x7706eae67220> = {15, 17, 27, 28, 31, 32, ...}.isdisjoint
+tests/v1/kv_connector/unit/offloading_connector/test_unordered_load_traffic.py:253: in test_unordered_load_gets_no_block_a_store_still_reads
+    assert blocks.isdisjoint(read_by_stores), (step, request_id)
+E   AssertionError: (61, 'id-11')
+E   assert False
+E    +  where False = <built-in method isdisjoint of set object at 0x7706eaa7c900>({np.int32(13), np.int32(16), np.int32(17)})
+E    +    where <built-in method isdisjoint of set object at 0x7706eaa7c900> = {13, 23, 35, 38}.isdisjoint
+tests/v1/kv_connector/unit/offloading_connector/test_unordered_load_traffic.py:253: in test_unordered_load_gets_no_block_a_store_still_reads
+    assert blocks.isdisjoint(read_by_stores), (step, request_id)
+E   AssertionError: (144, 'id-47')
+E   assert False
+E    +  where False = <built-in method isdisjoint of set object at 0x7706eaa6dc40>({np.int32(7), np.int32(21), np.int32(22), np.int32(25), np.int32(27), np.int32(36), ...})
+E    +    where <built-in method isdisjoint of set object at 0x7706eaa6dc40> = {7, 22, 25, 27, 34, 36, ...}.isdisjoint
+tests/v1/kv_connector/unit/offloading_connector/test_unordered_load_traffic.py:253: in test_unordered_load_gets_no_block_a_store_still_reads
+    assert blocks.isdisjoint(read_by_stores), (step, request_id)
+E   AssertionError: (289, 'id-77')
+E   assert False
+E    +  where False = <built-in method isdisjoint of set object at 0x7706eaa7d460>({np.int32(13), np.int32(21), np.int32(26), np.int32(28), np.int32(32), np.int32(40)})
+E    +    where <built-in method isdisjoint of set object at 0x7706eaa7d460> = {4, 25, 26, 27, 28, 33}.isdisjoint
+tests/v1/kv_connector/unit/offloading_connector/test_unordered_load_traffic.py:253: in test_unordered_load_gets_no_block_a_store_still_reads
+    assert blocks.isdisjoint(read_by_stores), (step, request_id)
+E   AssertionError: (25, 'id-10')
+E   assert False
+E    +  where False = <built-in method isdisjoint of set object at 0x7706ea9a5a80>({np.int32(31)})
+E    +    where <built-in method isdisjoint of set object at 0x7706ea9a5a80> = {1, 2, 4, 5, 6, 7, ...}.isdisjoint
+tests/v1/kv_connector/unit/offloading_connector/test_unordered_load_traffic.py:253: in test_unordered_load_gets_no_block_a_store_still_reads
+    assert blocks.isdisjoint(read_by_stores), (step, request_id)
+E   AssertionError: (10, 'id-5')
+E   assert False
+E    +  where False = <built-in method isdisjoint of set object at 0x7706ea9a5000>({np.int32(14), np.int32(15), np.int32(16), np.int32(17)})
+E    +    where <built-in method isdisjoint of set object at 0x7706ea9a5000> = {3, 4, 5, 6, 7, 8, ...}.isdisjoint
+tests/v1/kv_connector/unit/offloading_connector/test_unordered_load_traffic.py:253: in test_unordered_load_gets_no_block_a_store_still_reads
+    assert blocks.isdisjoint(read_by_stores), (step, request_id)
+E   AssertionError: (100, 'id-30')
+E   assert False
+E    +  where False = <built-in method isdisjoint of set object at 0x7706eaa7edc0>({np.int32(4)})
+E    +    where <built-in method isdisjoint of set object at 0x7706eaa7edc0> = {4, 5, 29, 31, 32}.isdisjoint
+tests/v1/kv_connector/unit/offloading_connector/test_unordered_load_traffic.py:253: in test_unordered_load_gets_no_block_a_store_still_reads
+    assert blocks.isdisjoint(read_by_stores), (step, request_id)
+E   AssertionError: (95, 'id-24')
+E   assert False
+E    +  where False = <built-in method isdisjoint of set object at 0x7706eaa7dc40>({np.int32(1), np.int32(2), np.int32(3), np.int32(4), np.int32(14), np.int32(15), ...})
+E    +    where <built-in method isdisjoint of set object at 0x7706eaa7dc40> = {3, 19, 21, 22, 23, 24, ...}.isdisjoint
+FAILED tests/v1/kv_connector/unit/offloading_connector/test_unordered_load_traffic.py::test_unordered_load_gets_no_block_a_store_still_reads[full-on_compute-False]
+FAILED tests/v1/kv_connector/unit/offloading_connector/test_unordered_load_traffic.py::test_unordered_load_gets_no_block_a_store_still_reads[full-on_compute-True]
+FAILED tests/v1/kv_connector/unit/offloading_connector/test_unordered_load_traffic.py::test_unordered_load_gets_no_block_a_store_still_reads[full-on_preemption-False]
+FAILED tests/v1/kv_connector/unit/offloading_connector/test_unordered_load_traffic.py::test_unordered_load_gets_no_block_a_store_still_reads[full-on_preemption-True]
+FAILED tests/v1/kv_connector/unit/offloading_connector/test_unordered_load_traffic.py::test_unordered_load_gets_no_block_a_store_still_reads[sliding_window-on_compute-False]
+FAILED tests/v1/kv_connector/unit/offloading_connector/test_unordered_load_traffic.py::test_unordered_load_gets_no_block_a_store_still_reads[sliding_window-on_compute-True]
+FAILED tests/v1/kv_connector/unit/offloading_connector/test_unordered_load_traffic.py::test_unordered_load_gets_no_block_a_store_still_reads[sliding_window-on_preemption-False]
+FAILED tests/v1/kv_connector/unit/offloading_connector/test_unordered_load_traffic.py::test_unordered_load_gets_no_block_a_store_still_reads[sliding_window-on_preemption-True]
+FAILED tests/v1/kv_connector/unit/offloading_connector/test_unordered_load_traffic.py::test_unordered_load_gets_no_block_a_store_still_reads[mamba-on_compute-False]
+FAILED tests/v1/kv_connector/unit/offloading_connector/test_unordered_load_traffic.py::test_unordered_load_gets_no_block_a_store_still_reads[mamba-on_compute-True]
+FAILED tests/v1/kv_connector/unit/offloading_connector/test_unordered_load_traffic.py::test_unordered_load_gets_no_block_a_store_still_reads[mamba-on_preemption-False]
+FAILED tests/v1/kv_connector/unit/offloading_connector/test_unordered_load_traffic.py::test_unordered_load_gets_no_block_a_store_still_reads[mamba-on_preemption-True]
+12 failed in 20.14s
+
+=== traffic-disabled ===
+tests/v1/kv_connector/unit/offloading_connector/test_unordered_load_traffic.py:253: in test_unordered_load_gets_no_block_a_store_still_reads
+    assert blocks.isdisjoint(read_by_stores), (step, request_id)
+E   AssertionError: (89, 'id-34')
+E   assert False
+E    +  where False = <built-in method isdisjoint of set object at 0x7ecba93c1000>({np.int32(6), np.int32(10), np.int32(11), np.int32(17), np.int32(18), np.int32(21)})
+E    +    where <built-in method isdisjoint of set object at 0x7ecba93c1000> = {10}.isdisjoint
+tests/v1/kv_connector/unit/offloading_connector/test_unordered_load_traffic.py:253: in test_unordered_load_gets_no_block_a_store_still_reads
+    assert blocks.isdisjoint(read_by_stores), (step, request_id)
+E   AssertionError: (65, 'id-22')
+E   assert False
+E    +  where False = <built-in method isdisjoint of set object at 0x7ecba93cf840>({np.int32(3), np.int32(4), np.int32(5), np.int32(7), np.int32(8), np.int32(9), ...})
+E    +    where <built-in method isdisjoint of set object at 0x7ecba93cf840> = {16, 17, 19, 20, 23, 25}.isdisjoint
+tests/v1/kv_connector/unit/offloading_connector/test_unordered_load_traffic.py:253: in test_unordered_load_gets_no_block_a_store_still_reads
+    assert blocks.isdisjoint(read_by_stores), (step, request_id)
+E   AssertionError: (78, 'id-28')
+E   assert False
+E    +  where False = <built-in method isdisjoint of set object at 0x7ecba9834580>({np.int32(6), np.int32(7), np.int32(11), np.int32(17), np.int32(18), np.int32(21), ...})
+E    +    where <built-in method isdisjoint of set object at 0x7ecba9834580> = {6, 7, 21}.isdisjoint
+tests/v1/kv_connector/unit/offloading_connector/test_unordered_load_traffic.py:253: in test_unordered_load_gets_no_block_a_store_still_reads
+    assert blocks.isdisjoint(read_by_stores), (step, request_id)
+E   AssertionError: (24, 'id-8')
+E   assert False
+E    +  where False = <built-in method isdisjoint of set object at 0x7ecba93cf5a0>({np.int32(16), np.int32(21), np.int32(22), np.int32(23)})
+E    +    where <built-in method isdisjoint of set object at 0x7ecba93cf5a0> = {11, 15, 21, 24}.isdisjoint
+tests/v1/kv_connector/unit/offloading_connector/test_unordered_load_traffic.py:253: in test_unordered_load_gets_no_block_a_store_still_reads
+    assert blocks.isdisjoint(read_by_stores), (step, request_id)
+E   AssertionError: (5, 'id-3')
+E   assert False
+E    +  where False = <built-in method isdisjoint of set object at 0x7ecba9837a00>({np.int32(1), np.int32(2), np.int32(3), np.int32(4), np.int32(5), np.int32(6), ...})
+E    +    where <built-in method isdisjoint of set object at 0x7ecba9837a00> = {15, 17, 27, 28, 31, 32, ...}.isdisjoint
+tests/v1/kv_connector/unit/offloading_connector/test_unordered_load_traffic.py:253: in test_unordered_load_gets_no_block_a_store_still_reads
+    assert blocks.isdisjoint(read_by_stores), (step, request_id)
+E   AssertionError: (61, 'id-11')
+E   assert False
+E    +  where False = <built-in method isdisjoint of set object at 0x7ecba93ccba0>({np.int32(13), np.int32(16), np.int32(17)})
+E    +    where <built-in method isdisjoint of set object at 0x7ecba93ccba0> = {13, 23, 35, 38}.isdisjoint
+tests/v1/kv_connector/unit/offloading_connector/test_unordered_load_traffic.py:253: in test_unordered_load_gets_no_block_a_store_still_reads
+    assert blocks.isdisjoint(read_by_stores), (step, request_id)
+E   AssertionError: (144, 'id-47')
+E   assert False
+E    +  where False = <built-in method isdisjoint of set object at 0x7ecba98374c0>({np.int32(7), np.int32(21), np.int32(22), np.int32(25), np.int32(27), np.int32(36), ...})
+E    +    where <built-in method isdisjoint of set object at 0x7ecba98374c0> = {7, 22, 25, 27, 34, 36, ...}.isdisjoint
+tests/v1/kv_connector/unit/offloading_connector/test_unordered_load_traffic.py:253: in test_unordered_load_gets_no_block_a_store_still_reads
+    assert blocks.isdisjoint(read_by_stores), (step, request_id)
+E   AssertionError: (289, 'id-77')
+E   assert False
+E    +  where False = <built-in method isdisjoint of set object at 0x7ecba93ccf20>({np.int32(13), np.int32(21), np.int32(26), np.int32(28), np.int32(32), np.int32(40)})
+E    +    where <built-in method isdisjoint of set object at 0x7ecba93ccf20> = {4, 25, 26, 27, 28, 33}.isdisjoint
+tests/v1/kv_connector/unit/offloading_connector/test_unordered_load_traffic.py:253: in test_unordered_load_gets_no_block_a_store_still_reads
+    assert blocks.isdisjoint(read_by_stores), (step, request_id)
+E   AssertionError: (25, 'id-10')
+E   assert False
+E    +  where False = <built-in method isdisjoint of set object at 0x7ecba9834580>({np.int32(31)})
+E    +    where <built-in method isdisjoint of set object at 0x7ecba9834580> = {1, 2, 4, 5, 6, 7, ...}.isdisjoint
+tests/v1/kv_connector/unit/offloading_connector/test_unordered_load_traffic.py:253: in test_unordered_load_gets_no_block_a_store_still_reads
+    assert blocks.isdisjoint(read_by_stores), (step, request_id)
+E   AssertionError: (10, 'id-5')
+E   assert False
+E    +  where False = <built-in method isdisjoint of set object at 0x7ecba93c1380>({np.int32(14), np.int32(15), np.int32(16), np.int32(17)})
+E    +    where <built-in method isdisjoint of set object at 0x7ecba93c1380> = {3, 4, 5, 6, 7, 8, ...}.isdisjoint
+tests/v1/kv_connector/unit/offloading_connector/test_unordered_load_traffic.py:253: in test_unordered_load_gets_no_block_a_store_still_reads
+    assert blocks.isdisjoint(read_by_stores), (step, request_id)
+E   AssertionError: (100, 'id-30')
+E   assert False
+E    +  where False = <built-in method isdisjoint of set object at 0x7ecba93c0f20>({np.int32(4)})
+E    +    where <built-in method isdisjoint of set object at 0x7ecba93c0f20> = {4, 5, 29, 31, 32}.isdisjoint
+tests/v1/kv_connector/unit/offloading_connector/test_unordered_load_traffic.py:253: in test_unordered_load_gets_no_block_a_store_still_reads
+    assert blocks.isdisjoint(read_by_stores), (step, request_id)
+E   AssertionError: (95, 'id-24')
+E   assert False
+E    +  where False = <built-in method isdisjoint of set object at 0x7ecba92b6260>({np.int32(1), np.int32(2), np.int32(3), np.int32(4), np.int32(14), np.int32(15), ...})
+E    +    where <built-in method isdisjoint of set object at 0x7ecba92b6260> = {3, 19, 21, 22, 23, 24, ...}.isdisjoint
+FAILED tests/v1/kv_connector/unit/offloading_connector/test_unordered_load_traffic.py::test_unordered_load_gets_no_block_a_store_still_reads[full-on_compute-False]
+FAILED tests/v1/kv_connector/unit/offloading_connector/test_unordered_load_traffic.py::test_unordered_load_gets_no_block_a_store_still_reads[full-on_compute-True]
+FAILED tests/v1/kv_connector/unit/offloading_connector/test_unordered_load_traffic.py::test_unordered_load_gets_no_block_a_store_still_reads[full-on_preemption-False]
+FAILED tests/v1/kv_connector/unit/offloading_connector/test_unordered_load_traffic.py::test_unordered_load_gets_no_block_a_store_still_reads[full-on_preemption-True]
+FAILED tests/v1/kv_connector/unit/offloading_connector/test_unordered_load_traffic.py::test_unordered_load_gets_no_block_a_store_still_reads[sliding_window-on_compute-False]
+FAILED tests/v1/kv_connector/unit/offloading_connector/test_unordered_load_traffic.py::test_unordered_load_gets_no_block_a_store_still_reads[sliding_window-on_compute-True]
+FAILED tests/v1/kv_connector/unit/offloading_connector/test_unordered_load_traffic.py::test_unordered_load_gets_no_block_a_store_still_reads[sliding_window-on_preemption-False]
+FAILED tests/v1/kv_connector/unit/offloading_connector/test_unordered_load_traffic.py::test_unordered_load_gets_no_block_a_store_still_reads[sliding_window-on_preemption-True]
+FAILED tests/v1/kv_connector/unit/offloading_connector/test_unordered_load_traffic.py::test_unordered_load_gets_no_block_a_store_still_reads[mamba-on_compute-False]
+FAILED tests/v1/kv_connector/unit/offloading_connector/test_unordered_load_traffic.py::test_unordered_load_gets_no_block_a_store_still_reads[mamba-on_compute-True]
+FAILED tests/v1/kv_connector/unit/offloading_connector/test_unordered_load_traffic.py::test_unordered_load_gets_no_block_a_store_still_reads[mamba-on_preemption-False]
+FAILED tests/v1/kv_connector/unit/offloading_connector/test_unordered_load_traffic.py::test_unordered_load_gets_no_block_a_store_still_reads[mamba-on_preemption-True]
+12 failed in 9.30s
+
+=== traffic-candidate ===
+12 passed in 12.74s
+
+=== seed-0 ===
+12 passed in 11.77s
+
+=== seed-12345 ===
+12 passed in 11.38s
+
+=== observed-disabled ===
+12 failed in 7.79s
+
+=== observed-candidate ===
+12 passed in 11.48s
+
+=== prefix ===
+43 passed in 37.82s
+
+=== before ===
+tests/v1/kv_connector/unit/offloading_connector/test_scheduler.py:4166: in test_nixl_cannot_overwrite_a_pending_store
+    assert reader.request_id not in nixl.reqs_to_recv
+E   AssertionError: assert 'id-2' not in {'id-2': ReqMeta(local_block_ids=([1, 2, 3, 4],), local_physical_block_ids=([1, 2, 3, 4],), tp_size=1, dcp_size=1, loc...okens=None, registration_generation=0), remote_block_size=None, pp_size=1, awaiting_kvs=True, covered_sub_blocks=None)}
+E    +  where 'id-2' = <vllm.v1.request.Request object at 0x7e569de2a0d0>.request_id
+E    +  and   {'id-2': ReqMeta(local_block_ids=([1, 2, 3, 4],), local_physical_block_ids=([1, 2, 3, 4],), tp_size=1, dcp_size=1, loc...okens=None, registration_generation=0), remote_block_size=None, pp_size=1, awaiting_kvs=True, covered_sub_blocks=None)} = <vllm.distributed.kv_transfer.kv_connector.v1.nixl.metadata.NixlConnectorMetadata object at 0x7e569de2a5d0>.reqs_to_recv
+tests/v1/kv_connector/unit/offloading_connector/test_scheduler.py:4166: in test_nixl_cannot_overwrite_a_pending_store
+    assert reader.request_id not in nixl.reqs_to_recv
+E   AssertionError: assert 'id-2' not in {'id-2': ReqMeta(local_block_ids=([1, 2, 3, 4],), local_physical_block_ids=([1, 2, 3, 4],), tp_size=1, dcp_size=1, loc...okens=None, registration_generation=0), remote_block_size=None, pp_size=1, awaiting_kvs=True, covered_sub_blocks=None)}
+E    +  where 'id-2' = <vllm.v1.request.Request object at 0x7e569e43a850>.request_id
+E    +  and   {'id-2': ReqMeta(local_block_ids=([1, 2, 3, 4],), local_physical_block_ids=([1, 2, 3, 4],), tp_size=1, dcp_size=1, loc...okens=None, registration_generation=0), remote_block_size=None, pp_size=1, awaiting_kvs=True, covered_sub_blocks=None)} = <vllm.distributed.kv_transfer.kv_connector.v1.nixl.metadata.NixlConnectorMetadata object at 0x7e569de1ed70>.reqs_to_recv
+tests/v1/kv_connector/unit/offloading_connector/test_scheduler.py:4166: in test_nixl_cannot_overwrite_a_pending_store
+    assert reader.request_id not in nixl.reqs_to_recv
+E   AssertionError: assert 'id-2' not in {'id-2': ReqMeta(local_block_ids=([1, 2, 3, 4],), local_physical_block_ids=([1, 2, 3, 4],), tp_size=1, dcp_size=1, loc...okens=None, registration_generation=0), remote_block_size=None, pp_size=1, awaiting_kvs=True, covered_sub_blocks=None)}
+E    +  where 'id-2' = <vllm.v1.request.Request object at 0x7e569e41d950>.request_id
+E    +  and   {'id-2': ReqMeta(local_block_ids=([1, 2, 3, 4],), local_physical_block_ids=([1, 2, 3, 4],), tp_size=1, dcp_size=1, loc...okens=None, registration_generation=0), remote_block_size=None, pp_size=1, awaiting_kvs=True, covered_sub_blocks=None)} = <vllm.distributed.kv_transfer.kv_connector.v1.nixl.metadata.NixlConnectorMetadata object at 0x7e569e0d85a0>.reqs_to_recv
+tests/v1/kv_connector/unit/offloading_connector/test_scheduler.py:4166: in test_nixl_cannot_overwrite_a_pending_store
+    assert reader.request_id not in nixl.reqs_to_recv
+E   AssertionError: assert 'id-2' not in {'id-2': ReqMeta(local_block_ids=([1, 2, 3, 4],), local_physical_block_ids=([1, 2, 3, 4],), tp_size=1, dcp_size=1, loc...okens=None, registration_generation=0), remote_block_size=None, pp_size=1, awaiting_kvs=True, covered_sub_blocks=None)}
+E    +  where 'id-2' = <vllm.v1.request.Request object at 0x7e569e4c3390>.request_id
+E    +  and   {'id-2': ReqMeta(local_block_ids=([1, 2, 3, 4],), local_physical_block_ids=([1, 2, 3, 4],), tp_size=1, dcp_size=1, loc...okens=None, registration_generation=0), remote_block_size=None, pp_size=1, awaiting_kvs=True, covered_sub_blocks=None)} = <vllm.distributed.kv_transfer.kv_connector.v1.nixl.metadata.NixlConnectorMetadata object at 0x7e569f1b4050>.reqs_to_recv
+tests/v1/kv_connector/unit/offloading_connector/test_scheduler.py:4166: in test_nixl_cannot_overwrite_a_pending_store
+    assert reader.request_id not in nixl.reqs_to_recv
+E   AssertionError: assert 'id-2' not in {'id-2': ReqMeta(local_block_ids=([1, 2, 3, 4],), local_physical_block_ids=([1, 2, 3, 4],), tp_size=1, dcp_size=1, loc...okens=None, registration_generation=0), remote_block_size=None, pp_size=1, awaiting_kvs=True, covered_sub_blocks=None)}
+E    +  where 'id-2' = <vllm.v1.request.Request object at 0x7e569de29a90>.request_id
+E    +  and   {'id-2': ReqMeta(local_block_ids=([1, 2, 3, 4],), local_physical_block_ids=([1, 2, 3, 4],), tp_size=1, dcp_size=1, loc...okens=None, registration_generation=0), remote_block_size=None, pp_size=1, awaiting_kvs=True, covered_sub_blocks=None)} = <vllm.distributed.kv_transfer.kv_connector.v1.nixl.metadata.NixlConnectorMetadata object at 0x7e569e0388c0>.reqs_to_recv
+tests/v1/kv_connector/unit/offloading_connector/test_scheduler.py:4154: in test_nixl_cannot_overwrite_a_pending_store
+    assert reader.status == RequestStatus.WAITING
+E   assert <RequestStatus.WAITING_FOR_REMOTE_KVS: 3> == <RequestStatus.WAITING: 1>
+E    +  where <RequestStatus.WAITING_FOR_REMOTE_KVS: 3> = <vllm.v1.request.Request object at 0x7e569e4c3d90>.status
+E    +  and   <RequestStatus.WAITING: 1> = RequestStatus.WAITING
+tests/v1/kv_connector/unit/offloading_connector/test_scheduler.py:4154: in test_nixl_cannot_overwrite_a_pending_store
+    assert reader.status == RequestStatus.WAITING
+E   assert <RequestStatus.WAITING_FOR_REMOTE_KVS: 3> == <RequestStatus.WAITING: 1>
+E    +  where <RequestStatus.WAITING_FOR_REMOTE_KVS: 3> = <vllm.v1.request.Request object at 0x7e569de29f90>.status
+E    +  and   <RequestStatus.WAITING: 1> = RequestStatus.WAITING
+tests/v1/kv_connector/unit/offloading_connector/test_scheduler.py:4166: in test_nixl_cannot_overwrite_a_pending_store
+    assert reader.request_id not in nixl.reqs_to_recv
+E   AssertionError: assert 'id-2' not in {'id-2': ReqMeta(local_block_ids=([1, 2, 3, 4],), local_physical_block_ids=([1, 2, 3, 4],), tp_size=1, dcp_size=1, loc...kens=None, registration_generation=0), remote_block_size=None, pp_size=1, awaiting_kvs=False, covered_sub_blocks=None)}
+E    +  where 'id-2' = <vllm.v1.request.Request object at 0x7e569e4c3d90>.request_id
+E    +  and   {'id-2': ReqMeta(local_block_ids=([1, 2, 3, 4],), local_physical_block_ids=([1, 2, 3, 4],), tp_size=1, dcp_size=1, loc...kens=None, registration_generation=0), remote_block_size=None, pp_size=1, awaiting_kvs=False, covered_sub_blocks=None)} = <vllm.distributed.kv_transfer.kv_connector.v1.nixl.metadata.NixlConnectorMetadata object at 0x7e569e04aaf0>.reqs_to_recv
+tests/v1/kv_connector/unit/offloading_connector/test_scheduler.py:4166: in test_nixl_cannot_overwrite_a_pending_store
+    assert reader.request_id not in nixl.reqs_to_recv
+E   AssertionError: assert 'id-2' not in {'id-2': ReqMeta(local_block_ids=([1, 2, 3, 4],), local_physical_block_ids=([1, 2, 3, 4],), tp_size=1, dcp_size=1, loc...kens=None, registration_generation=0), remote_block_size=None, pp_size=1, awaiting_kvs=False, covered_sub_blocks=None)}
+E    +  where 'id-2' = <vllm.v1.request.Request object at 0x7e569e4c39d0>.request_id
+E    +  and   {'id-2': ReqMeta(local_block_ids=([1, 2, 3, 4],), local_physical_block_ids=([1, 2, 3, 4],), tp_size=1, dcp_size=1, loc...kens=None, registration_generation=0), remote_block_size=None, pp_size=1, awaiting_kvs=False, covered_sub_blocks=None)} = <vllm.distributed.kv_transfer.kv_connector.v1.nixl.metadata.NixlConnectorMetadata object at 0x7e569e04a780>.reqs_to_recv
+tests/v1/kv_connector/unit/offloading_connector/test_scheduler.py:4166: in test_nixl_cannot_overwrite_a_pending_store
+    assert reader.request_id not in nixl.reqs_to_recv
+E   AssertionError: assert 'id-2' not in {'id-2': ReqMeta(local_block_ids=([1, 2, 3, 4],), local_physical_block_ids=([1, 2, 3, 4],), tp_size=1, dcp_size=1, loc...kens=None, registration_generation=0), remote_block_size=None, pp_size=1, awaiting_kvs=False, covered_sub_blocks=None)}
+E    +  where 'id-2' = <vllm.v1.request.Request object at 0x7e569e4c3610>.request_id
+E    +  and   {'id-2': ReqMeta(local_block_ids=([1, 2, 3, 4],), local_physical_block_ids=([1, 2, 3, 4],), tp_size=1, dcp_size=1, loc...kens=None, registration_generation=0), remote_block_size=None, pp_size=1, awaiting_kvs=False, covered_sub_blocks=None)} = <vllm.distributed.kv_transfer.kv_connector.v1.nixl.metadata.NixlConnectorMetadata object at 0x7e569e04b5f0>.reqs_to_recv
+tests/v1/kv_connector/unit/offloading_connector/test_scheduler.py:4166: in test_nixl_cannot_overwrite_a_pending_store
+    assert reader.request_id not in nixl.reqs_to_recv
+E   AssertionError: assert 'id-2' not in {'id-2': ReqMeta(local_block_ids=([1, 2, 3, 4],), local_physical_block_ids=([1, 2, 3, 4],), tp_size=1, dcp_size=1, loc...kens=None, registration_generation=0), remote_block_size=None, pp_size=1, awaiting_kvs=False, covered_sub_blocks=None)}
+E    +  where 'id-2' = <vllm.v1.request.Request object at 0x7e569de29a90>.request_id
+E    +  and   {'id-2': ReqMeta(local_block_ids=([1, 2, 3, 4],), local_physical_block_ids=([1, 2, 3, 4],), tp_size=1, dcp_size=1, loc...kens=None, registration_generation=0), remote_block_size=None, pp_size=1, awaiting_kvs=False, covered_sub_blocks=None)} = <vllm.distributed.kv_transfer.kv_connector.v1.nixl.metadata.NixlConnectorMetadata object at 0x7e569e04b490>.reqs_to_recv
+tests/v1/kv_connector/unit/offloading_connector/test_scheduler.py:4166: in test_nixl_cannot_overwrite_a_pending_store
+    assert reader.request_id not in nixl.reqs_to_recv
+E   AssertionError: assert 'id-2' not in {'id-2': ReqMeta(local_block_ids=([1, 2, 3, 4],), local_physical_block_ids=([1, 2, 3, 4],), tp_size=1, dcp_size=1, loc...kens=None, registration_generation=0), remote_block_size=None, pp_size=1, awaiting_kvs=False, covered_sub_blocks=None)}
+E    +  where 'id-2' = <vllm.v1.request.Request object at 0x7e569e4c3b10>.request_id
+E    +  and   {'id-2': ReqMeta(local_block_ids=([1, 2, 3, 4],), local_physical_block_ids=([1, 2, 3, 4],), tp_size=1, dcp_size=1, loc...kens=None, registration_generation=0), remote_block_size=None, pp_size=1, awaiting_kvs=False, covered_sub_blocks=None)} = <vllm.distributed.kv_transfer.kv_connector.v1.nixl.metadata.NixlConnectorMetadata object at 0x7e569e04aaf0>.reqs_to_recv
+tests/v1/kv_connector/unit/offloading_connector/test_scheduler.py:4154: in test_nixl_cannot_overwrite_a_pending_store
+    assert reader.status == RequestStatus.WAITING
+E   assert <RequestStatus.WAITING_FOR_REMOTE_KVS: 3> == <RequestStatus.WAITING: 1>
+E    +  where <RequestStatus.WAITING_FOR_REMOTE_KVS: 3> = <vllm.v1.request.Request object at 0x7e569de29f90>.status
+E    +  and   <RequestStatus.WAITING: 1> = RequestStatus.WAITING
+tests/v1/kv_connector/unit/offloading_connector/test_scheduler.py:4154: in test_nixl_cannot_overwrite_a_pending_store
+    assert reader.status == RequestStatus.WAITING
+E   assert <RequestStatus.WAITING_FOR_REMOTE_KVS: 3> == <RequestStatus.WAITING: 1>
+E    +  where <RequestStatus.WAITING_FOR_REMOTE_KVS: 3> = <vllm.v1.request.Request object at 0x7e569e4c3b10>.status
+E    +  and   <RequestStatus.WAITING: 1> = RequestStatus.WAITING
+tests/v1/kv_connector/unit/offloading_connector/test_scheduler.py:8143: in test_deferred_receive_during_partial_drain
+    assert set(targets).isdisjoint(source[2:])
+E   assert False
+E    +  where False = <built-in method isdisjoint of set object at 0x7e569f1ceb20>([4, 5])
+E    +    where <built-in method isdisjoint of set object at 0x7e569f1ceb20> = {1, 4, 5}.isdisjoint
+E    +      where {1, 4, 5} = set([1, 4, 5])
+tests/v1/kv_connector/unit/offloading_connector/test_scheduler.py:8143: in test_deferred_receive_during_partial_drain
+    assert set(targets).isdisjoint(source[2:])
+E   assert False
+E    +  where False = <built-in method isdisjoint of set object at 0x7e569e053a00>([4, 5])
+E    +    where <built-in method isdisjoint of set object at 0x7e569e053a00> = {1, 2, 3, 4, 5}.isdisjoint
+E    +      where {1, 2, 3, 4, 5} = set([1, 2, 3, 4, 5])
+tests/v1/kv_connector/unit/test_multi_connector.py:916: in test_unordered_split_load_waits_for_pending_store
+    assert req.status == RequestStatus.WAITING
+E   assert <RequestStatus.WAITING_FOR_REMOTE_KVS: 3> == <RequestStatus.WAITING: 1>
+E    +  where <RequestStatus.WAITING_FOR_REMOTE_KVS: 3> = <vllm.v1.request.Request object at 0x7e569e43bd90>.status
+E    +  and   <RequestStatus.WAITING: 1> = RequestStatus.WAITING
+tests/v1/kv_connector/unit/test_multi_connector.py:916: in test_unordered_split_load_waits_for_pending_store
+    assert req.status == RequestStatus.WAITING
+E   assert <RequestStatus.WAITING_FOR_REMOTE_KVS: 3> == <RequestStatus.WAITING: 1>
+E    +  where <RequestStatus.WAITING_FOR_REMOTE_KVS: 3> = <vllm.v1.request.Request object at 0x7e569de28cd0>.status
+E    +  and   <RequestStatus.WAITING: 1> = RequestStatus.WAITING
+tests/v1/kv_connector/unit/test_multi_connector.py:1574: in test_unordered_receive_cannot_take_a_queued_store_source
+    assert scheduler.kv_cache_manager.get_block_ids(reader) == ([],)
+E   assert ([2, 3, 4, 5],) == ([],)
+E
+E     At index 0 diff: [2, 3, 4, 5] != []
+E     Use -v to get more diff
+FAILED tests/v1/kv_connector/unit/offloading_connector/test_scheduler.py::test_nixl_cannot_overwrite_a_pending_store[NixlConnector-1-on_compute-finish]
+FAILED tests/v1/kv_connector/unit/offloading_connector/test_scheduler.py::test_nixl_cannot_overwrite_a_pending_store[NixlConnector-1-on_compute-reset]
+FAILED tests/v1/kv_connector/unit/offloading_connector/test_scheduler.py::test_nixl_cannot_overwrite_a_pending_store[NixlConnector-1-on_compute-preempt]
+FAILED tests/v1/kv_connector/unit/offloading_connector/test_scheduler.py::test_nixl_cannot_overwrite_a_pending_store[NixlConnector-1-on_compute-resume]
+FAILED tests/v1/kv_connector/unit/offloading_connector/test_scheduler.py::test_nixl_cannot_overwrite_a_pending_store[NixlConnector-1-on_preemption-preempt]
+FAILED tests/v1/kv_connector/unit/offloading_connector/test_scheduler.py::test_nixl_cannot_overwrite_a_pending_store[NixlConnector-1-on_preemption-reset_spill]
+FAILED tests/v1/kv_connector/unit/offloading_connector/test_scheduler.py::test_nixl_cannot_overwrite_a_pending_store[NixlConnector-1-on_preemption-abort_spill]
+FAILED tests/v1/kv_connector/unit/offloading_connector/test_scheduler.py::test_nixl_cannot_overwrite_a_pending_store[NixlPushConnector-0-on_compute-finish]
+FAILED tests/v1/kv_connector/unit/offloading_connector/test_scheduler.py::test_nixl_cannot_overwrite_a_pending_store[NixlPushConnector-0-on_compute-reset]
+FAILED tests/v1/kv_connector/unit/offloading_connector/test_scheduler.py::test_nixl_cannot_overwrite_a_pending_store[NixlPushConnector-0-on_compute-preempt]
+FAILED tests/v1/kv_connector/unit/offloading_connector/test_scheduler.py::test_nixl_cannot_overwrite_a_pending_store[NixlPushConnector-0-on_compute-resume]
+FAILED tests/v1/kv_connector/unit/offloading_connector/test_scheduler.py::test_nixl_cannot_overwrite_a_pending_store[NixlPushConnector-0-on_preemption-preempt]
+FAILED tests/v1/kv_connector/unit/offloading_connector/test_scheduler.py::test_nixl_cannot_overwrite_a_pending_store[NixlPushConnector-0-on_preemption-reset_spill]
+FAILED tests/v1/kv_connector/unit/offloading_connector/test_scheduler.py::test_nixl_cannot_overwrite_a_pending_store[NixlPushConnector-0-on_preemption-abort_spill]
+FAILED tests/v1/kv_connector/unit/offloading_connector/test_scheduler.py::test_deferred_receive_during_partial_drain[3]
+FAILED tests/v1/kv_connector/unit/offloading_connector/test_scheduler.py::test_deferred_receive_during_partial_drain[5]
+FAILED tests/v1/kv_connector/unit/test_multi_connector.py::test_unordered_split_load_waits_for_pending_store[0]
+FAILED tests/v1/kv_connector/unit/test_multi_connector.py::test_unordered_split_load_waits_for_pending_store[1]
+FAILED tests/v1/kv_connector/unit/test_multi_connector.py::test_unordered_receive_cannot_take_a_queued_store_source
+19 failed, 32 warnings in 146.14s (0:02:26)
+
+=== after ===
+19 passed, 18 warnings in 25.85s

@@ -1,0 +1,12 @@
+--- a/vllm/distributed/kv_transfer/kv_connector/v1/multi_connector.py
++++ b/vllm/distributed/kv_transfer/kv_connector/v1/multi_connector.py
+@@ -418,8 +418,7 @@
+             c.bind_gpu_block_pool(gpu_block_pool)
+
+     def protect_pending_stores(self) -> None:
+-        for connector in self._connectors:
+-            connector.protect_pending_stores()
++        return
+
+     # We must override the base class method here because we need to bind
+     # the metadata to each connector in the order of the connectors in the

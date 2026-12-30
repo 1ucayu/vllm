@@ -1,0 +1,37 @@
+--- a/vllm/distributed/kv_transfer/kv_connector/v1/offloading/scheduler/scheduler.py
++++ b/vllm/distributed/kv_transfer/kv_connector/v1/offloading/scheduler/scheduler.py
+@@ -579,23 +579,20 @@
+         assert self._step_region is not None
+         self._stores_protected = True
+
+-        # ON_HIT is offered after ON_COMPUTE, but the hit precedes the
+-        # computed suffix in the prompt. Hold it first for tail-first release.
+-        hits: list[Iterable[int]] = []
+-        rest: list[Iterable[int]] = []
++        # A writer may have resumed on different blocks. Preserve the original
++        # sources in first-seen order for tail-first release.
++        sources: dict[int, None] = {}
+         for job in chain(self._job_statuses.values(), self._reset_fence.values()):
+-            parts = hits if job.trigger is StoreTrigger.ON_HIT else rest
+-            if job.fenced_block_ids:
+-                parts.append(job.fenced_block_ids)
+-            if job.deferred_fence_block_ids:
+-                parts.append(job.deferred_fence_block_ids)
++            for block_id in chain(
++                job.fenced_block_ids or (), job.deferred_fence_block_ids or ()
++            ):
++                sources[block_id] = None
+
+         if self._offloading_enabled and self.access_mode.can_write:
+-            for trigger, handler in self._store_handlers.items():
+-                parts = hits if trigger is StoreTrigger.ON_HIT else rest
+-                parts.append(handler.pending_store_block_ids(self._req_status))
+-
+-        sources = dict.fromkeys(chain(*hits, *rest))
++            for handler in self._store_handlers.values():
++                for block_id in handler.pending_store_block_ids(self._req_status):
++                    sources[block_id] = None
++
+         if sources:
+             assert kv_cache_manager is not None
+             self._step_region.enter_context(

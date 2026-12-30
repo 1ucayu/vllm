@@ -4,6 +4,8 @@ The tests check whether a native KV offload store preserves the old bytes when a
 
 The inputs are synthetic token IDs. The tests deliberately constrain the GPU block pool. Each pair uses the same hardware and binary extensions. The candidate changes the Python scheduler-side connectors. The exact model, driver, wheel and pytest output are recorded alongside the raw samples. Python 3.13.18, PyTorch 2.14.0+cu132, NIXL 1.6.0 and Qwen3-0.6B revision `c1899de289a04d12100db370d81485cdf75e47ca` were used. The model runs use BF16, 16 tokens per block, eager execution, synchronous scheduling and batch invariance.
 
+For the review follow-up, see [split stores and prefix eviction](#split-stores-after-cache-hits) and [random traffic with an unordered peer](#random-traffic-with-an-unordered-peer).
+
 ## Measured outcomes
 
 All eleven added cases failed at the premature allocation assertions on upstream and passed on the candidate. Across the overlapping test selections, 946 distinct candidate cases passed. The [pytest excerpts](results/cuda/pytest.txt) report each selection separately. [Production type checking](results/cuda/types.log) passed. Including tests reproduced the same 15 pre-existing `KVCacheEvent` diagnostics on [base](results/cuda/ty-base.log) and [candidate](results/cuda/ty-candidate.log), with only source line offsets changing.
@@ -311,6 +313,156 @@ On an A100 SXM4 40 GB, the [regression selections](results/eviction-91fe1e3c02/p
 With an independent CUDA writer, [main](results/eviction-91fe1e3c02/cuda-base.json) had 80/80 bad backups under forced reuse and [the PR](results/eviction-91fe1e3c02/cuda-candidate.json) had 0/80. Both passed all 40 controls. All 20 [resumed-writer trials](results/eviction-91fe1e3c02/resume.json) on the PR preserved the backup. The job used Python 3.13.18, PyTorch 2.14.0+cu132, NIXL 1.6.0 and the native wheel from the base commit.
 
 For the full comparison use the same selections as in [Temporary references and parked reservations](#temporary-references-and-parked-reservations), with `base=61a780da7105ca6720080773c1aa3f5762691549` and `head=91fe1e3c028aec62c85019f9cbce0f2ea18d6605`. The 19 allocation cases failed on main and passed on the PR. The eviction test compares the prior and updated PR because the step hold was introduced by this PR.
+
+### Split stores after cache hits
+
+[Upstream #74880](https://github.com/vllm-project/vllm/pull/74880) offers a computed suffix before the prefix served by the GPU cache. A receive can need space while either store is pending or while the CPU tier is still deciding how much of the hit it can admit. [The updated PR](https://github.com/vllm-project/vllm/commit/341a7b1e4b53f16b5f6e5e994ca52f07228f31db) collects hit sources before the other sources, including the remaining hit range after a partial admission. It deduplicates in order and releases the step references in reverse. The store offers still reach the CPU tier in upstream order.
+
+The [layout probe](experiments/hit_eviction.py) repeats the 16-block prompt and one-block receive with five GPU layouts and two CPU capacities. Each column counts blocks cached at the high end of the GPU pool before running the writer. These blocks form the beginning of the logical prompt. The cells report the consecutive blocks still reusable after the first eviction. The [raw observations](results/on-hit-341a7b1e4b/layouts.json) include the block list, the free queue before and after the first allocation attempt, the submitted source IDs in order, whether the reader waited, and the evicted ID.
+
+| Sources | CPU slots | 0 | 1 | 3 | 8 | 15 |
+|---|---:|---:|---:|---:|---:|---:|
+| Main | 16 | 15 | 15 | 15 | 15 | 15 |
+| Order of store submission | 16 | 15 | 0 | 2 | 7 | 14 |
+| Omit deferred hits | 16 | 15 | 15 | 15 | 15 | 15 |
+| PR | 16 | 15 | 15 | 15 | 15 | 15 |
+| Main | 12 | 15 | 15 | 15 | 15 | 15 |
+| Order of store submission | 12 | 11 | 12 | 14 | 3 | 10 |
+| Omit deferred hits | 12 | 11 | 0 | 2 | 7 | 14 |
+| PR | 12 | 11 | 12 | 14 | 15 | 15 |
+
+With a 16-slot CPU tier, all 16 prompt blocks had outstanding jobs. In the 8+8 case, the store for logical blocks 8–15 was submitted before blocks 0–7. Collecting in offer order evicted logical block 7. The candidate evicted block 15 and preserved the first 15 blocks in all five layouts.
+
+With 12 slots, some sources still needed a follow-up offer after the initial jobs completed. Omitting those deferred hit sources let the receiver through early in four of the five layouts. In the 8+8 case this exposed block 7. The candidate held all 16 blocks until the first reports. When admission resumed, it evicted the last block whose initial store had completed in each layout. For columns 0, 1 and 3, the logical tail still awaited a store, so the first eviction retained 11, 12 and 14 blocks respectively. Main admitted the receiver before the first reports in all ten runs.
+
+The [offer-order control](results/on-hit-341a7b1e4b/offer-order.patch) substitutes just `protect_pending_stores` from `91fe1e3c02` on the merged tree. The [skip-drain control](results/on-hit-341a7b1e4b/skip-drain.patch) leaves submitted jobs protected and omits the hit chunks still awaiting submission. Both use the candidate's test file. [Test excerpts](results/on-hit-341a7b1e4b/pytest.txt) include the failing assertions.
+
+To reproduce, set `bundle` to this evidence directory and `py` to the Python executable in the prepared vLLM environment. Use a fresh checkout of `341a7b1e4b53f16b5f6e5e994ca52f07228f31db` for the candidate and each control. Apply only the indicated patch to each control with `git apply`. For the main layout probe copy the candidate's `test_scheduler.py` to a disposable checkout of `31518f36f909fbac489bece8f9260387681a0140` for its fixture helpers.
+
+```bash
+unit=tests/v1/kv_connector/unit
+suite=$unit/offloading_connector
+probe=$suite/test_hit_eviction.py
+cp "$bundle/experiments/hit_eviction.py" "$probe"
+"$py" -m pytest -s -q --tb=short --disable-warnings "$probe"
+
+# Candidate and controls
+"$py" -m pytest -q --disable-warnings --tb=short \
+  "$suite/test_scheduler.py::test_store_hold_preserves_cached_prefix_on_eviction"
+# offer-order    2 failed, 1 passed in 48.34s
+# skip-drain     1 failed, 2 passed in 5.04s
+# candidate      3 passed in 4.34s
+```
+
+The [A100 SXM4 40 GB](results/on-hit-341a7b1e4b/gpu.txt) ran Python 3.13.18 and PyTorch 2.14.0+cu132. Both source trees used the [native wheel](results/on-hit-341a7b1e4b/wheel.txt) built from `3e45cbccd47524cfaa7c7e746bcef5965ed5113c`. The wheel for the exact baseline was unavailable at setup. The two revisions have identical `csrc`, `cmake`, `CMakeLists.txt`, `requirements`, `setup.py` and `pyproject.toml`.
+
+The independent CUDA writer reproduced bad backups in [main](results/on-hit-341a7b1e4b/cuda-base.json) in 34/40 trials with no injected delay and 40/40 with a delayed store. [The PR](results/on-hit-341a7b1e4b/cuda-candidate.json) had zero bad backups in both groups. Both trees passed 40 spare-space and ordered-writer controls. The [resumed writer](results/on-hit-341a7b1e4b/resume.json) passed all 20 trials. The [scheduler traces](results/on-hit-341a7b1e4b/traces.txt) include the 16 waiting-order cases, deferred receives and parked reservations.
+
+The [selections](results/on-hit-341a7b1e4b/pytest.txt) passed **1,744 distinct repository tests** on `341a7b1e4b`, counting a JUnit class and case name once across overlapping selections. These include 660 scheduler tests, 196 CPU MultiConnector tests, 105 worker, metadata and preemption tests, and 42 hit tests. Diagnostics kept outside the vLLM tree are counted separately. [Ruff](results/on-hit-341a7b1e4b/lint.log), [formatting](results/on-hit-341a7b1e4b/format.log) and [runtime type checks](results/on-hit-341a7b1e4b/types.log) passed. Including the two test modules produced the same 15 existing diagnostics on [main](results/on-hit-341a7b1e4b/ty-base.log) and [the PR](results/on-hit-341a7b1e4b/ty-candidate.log).
+
+```bash
+tier=tests/v1/kv_offload/tiering/test_tiering_offloading.py::TestTieringOffloadingManager
+"$py" -m pytest -q --disable-warnings --tb=short \
+  "$suite/test_on_hit_offload.py" \
+  tests/v1/kv_offload/fs/test_fs_manager.py::test_hit_chunks_are_not_rewritten \
+  "$tier::test_resumed_hit_does_not_repeat_pending_cascade" \
+  "$tier::test_on_hit_store_cascades_to_request_level_tiers_only"
+# 42 passed in 42.08s
+"$py" -m pytest -q --disable-warnings --tb=short \
+  "$suite/test_config.py" "$suite/test_events.py" "$suite/test_metrics.py" \
+  "$suite/test_boundary.py" "$suite/test_canonical_mapping.py" \
+  "$suite/test_tiering_promotions.py"
+# 392 passed in 199.62s (0:03:19)
+```
+
+Run the following from each indicated checkout. For the 19-case comparison only, copy `test_scheduler.py` and `test_multi_connector.py` from the PR into the main checkout before running pytest. The command runs the real Qwen3 model for the cancellation and revisit test. The remaining cases use scheduler fixtures.
+
+```bash
+unit=tests/v1/kv_connector/unit
+suite=$unit/offloading_connector
+"$py" -m pytest -q --disable-warnings --tb=short \
+  "$suite/test_scheduler.py::test_nixl_cannot_overwrite_a_pending_store" \
+  "$suite/test_scheduler.py::test_deferred_receive_during_partial_drain" \
+  "$unit/test_multi_connector.py::test_unordered_split_load_waits_for_pending_store" \
+  "$unit/test_multi_connector.py::test_unordered_receive_cannot_take_a_queued_store_source"
+# main       19 failed, 32 warnings in 147.15s (0:02:27)
+# candidate  19 passed, 18 warnings in 26.19s
+
+# Candidate only
+"$py" -m pytest -q --disable-warnings --tb=short "$suite/test_scheduler.py"
+# 660 passed in 360.07s (0:06:00)
+"$py" -m pytest -q --disable-warnings --tb=short \
+  "$suite/test_worker.py" "$suite/test_preemption_offload.py" "$suite/test_worker_metadata.py"
+# 105 passed, 18 warnings in 62.10s (0:01:02)
+"$py" -m pytest -q --disable-warnings --tb=short "$unit/test_multi_connector.py" -m cpu_test
+# 196 passed, 46 deselected in 113.14s (0:01:53)
+"$py" -m pytest -q --disable-warnings --tb=short "$unit/test_multi_connector.py" \
+  -k 'cpu_offload or unordered_split_load'
+# 16 passed, 226 deselected in 10.35s
+"$py" -m pytest -q --disable-warnings --tb=short tests/v1/core/test_deferred_block_free.py
+# 18 passed in 13.18s
+"$py" -m pytest -q --disable-warnings --tb=short \
+  tests/v1/core/test_single_type_kv_cache_manager.py tests/v1/core/test_kv_cache_utils.py \
+  "$unit/test_remote_prefill_lifecycle.py"
+# 241 passed in 125.80s (0:02:05)
+"$py" -m pytest -q --disable-warnings --tb=short tests/v1/core/test_prefix_caching.py \
+  -k 'can_fit_full_sequence or test_kv_cache_manager_encapsulation_helpers or recycling'
+# 8 passed, 316 deselected in 5.82s
+"$py" -m pytest -q --disable-warnings --tb=short \
+  "$suite/test_retention.py" tests/v1/kv_offload/cpu/test_retention.py \
+  "$tier::test_a_key_report_reaches_the_leases_of_the_primary_tier"
+# 81 passed in 41.68s
+```
+
+### Random traffic with an unordered peer
+
+[Sohom Chakraborty contributed the test](https://github.com/vllm-project/vllm/pull/78797#issuecomment-8213590258) in [`f1b8047065`](https://github.com/sohom-cs/vllm/commit/f1b8047065f785c4cb312766ac3ba87bd0b80424). [`e8fb1da801`](https://github.com/vllm-project/vllm/commit/e8fb1da8013e9560b8da68235323b2bd4402dc6f) applies his file unchanged on top of `341a7b1e4b`. The 12 deterministic cases combine full attention, a sliding window or Mamba with both store triggers and synchronous or asynchronous scheduling. Each adds 120 requests. A simulated peer can start writing at allocation, while offload completion reports arrive after variable delays. The test records new stores before checking the peer's destinations, so it includes stores created in the same step.
+
+Use three fresh trees. Copy the single [test file](https://github.com/vllm-project/vllm/blob/e8fb1da8013e9560b8da68235323b2bd4402dc6f/tests/v1/kv_connector/unit/offloading_connector/test_unordered_load_traffic.py) into main `31518f36f909fbac489bece8f9260387681a0140`. For the disabled control, start from `e8fb1da8013e9560b8da68235323b2bd4402dc6f` and apply [disabled.patch](results/traffic-e8fb1da801/disabled.patch) with `git apply`. It changes only `MultiConnector.protect_pending_stores` to return immediately. The third tree is the unmodified PR. [Pytest excerpts](results/traffic-e8fb1da801/pytest.txt) include the conflict assertions.
+
+```bash
+traffic=tests/v1/kv_connector/unit/offloading_connector/test_unordered_load_traffic.py
+export PYTHONHASHSEED=17
+"$py" -m pytest -q --disable-warnings --tb=short "$traffic"
+# main          12 failed in 20.14s
+# disabled      12 failed in 9.30s
+# PR            12 passed in 12.74s
+PYTHONHASHSEED=0 "$py" -m pytest -q --disable-warnings --tb=short "$traffic"
+# PR            12 passed in 11.77s
+PYTHONHASHSEED=12345 "$py" -m pytest -q --disable-warnings --tb=short "$traffic"
+# PR            12 passed in 11.38s
+```
+
+All 12 cases reached the disjointness assertion and failed on main and on the disabled control. The PR passed all 12 with each of the three hash seeds. In a separate [instrumented run](results/traffic-e8fb1da801/observations.json), the PR created 1,508 store jobs. Of 848 peer loads, 303 coincided with at least one unfinished store and 136 with a store created in the same step. None targeted a pending source. The disabled control recorded 13 overlapping loads in the 12 failing steps. Each case stops at its first failure, so the control covers only the first 179 loads across those runs. The counters include all loads submitted in each failing step.
+
+For the instrumented repeat, add the [counter plugin](experiments/traffic_observer.py) to the module search path and run the same file in the disabled and PR checkouts. Every original assertion remains active.
+
+```bash
+PYTHONHASHSEED=17 PYTHONPATH="$PWD:$bundle/experiments" "$py" -m pytest -q \
+  --disable-warnings --tb=short -s -p traffic_observer "$traffic"
+# disabled      12 failed in 7.79s
+# PR            12 passed in 11.48s
+```
+
+This run used [an A100 SXM4 40 GB](results/traffic-e8fb1da801/gpu.txt), Python 3.13.18, PyTorch 2.14.0+cu132 and the [exact native wheel](results/traffic-e8fb1da801/wheel.txt) for `31518f36f9`. Under forced reuse, the same independent CUDA writer produced 40/40 bad backups without added delay and 40/40 with added delay on [main](results/traffic-e8fb1da801/cuda-base.json), versus 0/40 and 0/40 on [the final PR](results/traffic-e8fb1da801/cuda-candidate.json). All 40 ordered and spare-space controls passed on each tree.
+
+The [final selections](results/traffic-e8fb1da801/pytest.txt) include the 19-case command in [Split stores after cache hits](#split-stores-after-cache-hits), with both test files from this PR copied to the disposable baseline. The other candidate selection covers the 38 hit tests, three eviction cases, read-only preemption and parked reservations.
+
+```bash
+unit=tests/v1/kv_connector/unit
+suite=$unit/offloading_connector
+# 19-case comparison on this pair of trees
+# main          19 failed, 32 warnings in 146.14s (0:02:26)
+# PR            19 passed, 18 warnings in 25.85s
+"$py" -m pytest -q --disable-warnings --tb=short \
+  "$suite/test_scheduler.py::test_store_hold_preserves_cached_prefix_on_eviction" \
+  "$suite/test_scheduler.py::test_store_hold_does_not_inflate_parked_swa_reservation" \
+  "$suite/test_scheduler.py::test_read_only_preemption_does_not_block_nixl" \
+  "$suite/test_on_hit_offload.py"
+# PR            43 passed in 37.82s
+```
+
+The final tree passed **74 distinct cases** in this run, including 12 new cases. Repeats and instrumented runs count once. The union across the two revisions is 1,756 cases. The sole file added to `341a7b1e4b` was the traffic test. [Runtime type checks](results/traffic-e8fb1da801/types.log) and the [contributed file check](results/traffic-e8fb1da801/types-traffic.log) passed.
 
 ## How to read the results
 

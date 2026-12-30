@@ -1,0 +1,268 @@
+{
+  "disabled": {
+    "cases": [
+      {
+        "case": "test_unordered_load_gets_no_block_a_store_still_reads[full-on_compute-False]",
+        "overlaps": 1,
+        "peer_loads": 22,
+        "same_step_overlaps": 0,
+        "steps": 90,
+        "stores": 44,
+        "with_new_stores": 8,
+        "with_pending_stores": 12
+      },
+      {
+        "case": "test_unordered_load_gets_no_block_a_store_still_reads[full-on_compute-True]",
+        "overlaps": 1,
+        "peer_loads": 11,
+        "same_step_overlaps": 0,
+        "steps": 66,
+        "stores": 32,
+        "with_new_stores": 5,
+        "with_pending_stores": 10
+      },
+      {
+        "case": "test_unordered_load_gets_no_block_a_store_still_reads[full-on_preemption-False]",
+        "overlaps": 1,
+        "peer_loads": 16,
+        "same_step_overlaps": 0,
+        "steps": 79,
+        "stores": 5,
+        "with_new_stores": 0,
+        "with_pending_stores": 1
+      },
+      {
+        "case": "test_unordered_load_gets_no_block_a_store_still_reads[full-on_preemption-True]",
+        "overlaps": 1,
+        "peer_loads": 4,
+        "same_step_overlaps": 0,
+        "steps": 25,
+        "stores": 5,
+        "with_new_stores": 0,
+        "with_pending_stores": 3
+      },
+      {
+        "case": "test_unordered_load_gets_no_block_a_store_still_reads[sliding_window-on_compute-False]",
+        "overlaps": 1,
+        "peer_loads": 3,
+        "same_step_overlaps": 0,
+        "steps": 6,
+        "stores": 2,
+        "with_new_stores": 1,
+        "with_pending_stores": 1
+      },
+      {
+        "case": "test_unordered_load_gets_no_block_a_store_still_reads[sliding_window-on_compute-True]",
+        "overlaps": 1,
+        "peer_loads": 9,
+        "same_step_overlaps": 0,
+        "steps": 62,
+        "stores": 28,
+        "with_new_stores": 5,
+        "with_pending_stores": 7
+      },
+      {
+        "case": "test_unordered_load_gets_no_block_a_store_still_reads[sliding_window-on_preemption-False]",
+        "overlaps": 2,
+        "peer_loads": 24,
+        "same_step_overlaps": 0,
+        "steps": 145,
+        "stores": 8,
+        "with_new_stores": 0,
+        "with_pending_stores": 4
+      },
+      {
+        "case": "test_unordered_load_gets_no_block_a_store_still_reads[sliding_window-on_preemption-True]",
+        "overlaps": 1,
+        "peer_loads": 46,
+        "same_step_overlaps": 0,
+        "steps": 290,
+        "stores": 5,
+        "with_new_stores": 0,
+        "with_pending_stores": 1
+      },
+      {
+        "case": "test_unordered_load_gets_no_block_a_store_still_reads[mamba-on_compute-False]",
+        "overlaps": 1,
+        "peer_loads": 4,
+        "same_step_overlaps": 0,
+        "steps": 26,
+        "stores": 23,
+        "with_new_stores": 1,
+        "with_pending_stores": 4
+      },
+      {
+        "case": "test_unordered_load_gets_no_block_a_store_still_reads[mamba-on_compute-True]",
+        "overlaps": 1,
+        "peer_loads": 4,
+        "same_step_overlaps": 0,
+        "steps": 11,
+        "stores": 9,
+        "with_new_stores": 3,
+        "with_pending_stores": 4
+      },
+      {
+        "case": "test_unordered_load_gets_no_block_a_store_still_reads[mamba-on_preemption-False]",
+        "overlaps": 1,
+        "peer_loads": 18,
+        "same_step_overlaps": 0,
+        "steps": 101,
+        "stores": 6,
+        "with_new_stores": 0,
+        "with_pending_stores": 2
+      },
+      {
+        "case": "test_unordered_load_gets_no_block_a_store_still_reads[mamba-on_preemption-True]",
+        "overlaps": 1,
+        "peer_loads": 18,
+        "same_step_overlaps": 0,
+        "steps": 96,
+        "stores": 2,
+        "with_new_stores": 0,
+        "with_pending_stores": 1
+      }
+    ],
+    "total": {
+      "overlaps": 13,
+      "peer_loads": 179,
+      "same_step_overlaps": 0,
+      "steps": 997,
+      "stores": 169,
+      "with_new_stores": 23,
+      "with_pending_stores": 50
+    }
+  },
+  "candidate": {
+    "cases": [
+      {
+        "case": "test_unordered_load_gets_no_block_a_store_still_reads[full-on_compute-False]",
+        "overlaps": 0,
+        "peer_loads": 74,
+        "same_step_overlaps": 0,
+        "steps": 361,
+        "stores": 158,
+        "with_new_stores": 25,
+        "with_pending_stores": 48
+      },
+      {
+        "case": "test_unordered_load_gets_no_block_a_store_still_reads[full-on_compute-True]",
+        "overlaps": 0,
+        "peer_loads": 72,
+        "same_step_overlaps": 0,
+        "steps": 424,
+        "stores": 162,
+        "with_new_stores": 24,
+        "with_pending_stores": 49
+      },
+      {
+        "case": "test_unordered_load_gets_no_block_a_store_still_reads[full-on_preemption-False]",
+        "overlaps": 0,
+        "peer_loads": 71,
+        "same_step_overlaps": 0,
+        "steps": 387,
+        "stores": 25,
+        "with_new_stores": 0,
+        "with_pending_stores": 7
+      },
+      {
+        "case": "test_unordered_load_gets_no_block_a_store_still_reads[full-on_preemption-True]",
+        "overlaps": 0,
+        "peer_loads": 68,
+        "same_step_overlaps": 0,
+        "steps": 444,
+        "stores": 22,
+        "with_new_stores": 0,
+        "with_pending_stores": 1
+      },
+      {
+        "case": "test_unordered_load_gets_no_block_a_store_still_reads[sliding_window-on_compute-False]",
+        "overlaps": 0,
+        "peer_loads": 76,
+        "same_step_overlaps": 0,
+        "steps": 450,
+        "stores": 190,
+        "with_new_stores": 19,
+        "with_pending_stores": 48
+      },
+      {
+        "case": "test_unordered_load_gets_no_block_a_store_still_reads[sliding_window-on_compute-True]",
+        "overlaps": 0,
+        "peer_loads": 73,
+        "same_step_overlaps": 0,
+        "steps": 539,
+        "stores": 204,
+        "with_new_stores": 19,
+        "with_pending_stores": 44
+      },
+      {
+        "case": "test_unordered_load_gets_no_block_a_store_still_reads[sliding_window-on_preemption-False]",
+        "overlaps": 0,
+        "peer_loads": 68,
+        "same_step_overlaps": 0,
+        "steps": 431,
+        "stores": 19,
+        "with_new_stores": 0,
+        "with_pending_stores": 6
+      },
+      {
+        "case": "test_unordered_load_gets_no_block_a_store_still_reads[sliding_window-on_preemption-True]",
+        "overlaps": 0,
+        "peer_loads": 78,
+        "same_step_overlaps": 0,
+        "steps": 519,
+        "stores": 9,
+        "with_new_stores": 0,
+        "with_pending_stores": 3
+      },
+      {
+        "case": "test_unordered_load_gets_no_block_a_store_still_reads[mamba-on_compute-False]",
+        "overlaps": 0,
+        "peer_loads": 58,
+        "same_step_overlaps": 0,
+        "steps": 434,
+        "stores": 383,
+        "with_new_stores": 14,
+        "with_pending_stores": 45
+      },
+      {
+        "case": "test_unordered_load_gets_no_block_a_store_still_reads[mamba-on_compute-True]",
+        "overlaps": 0,
+        "peer_loads": 74,
+        "same_step_overlaps": 0,
+        "steps": 510,
+        "stores": 314,
+        "with_new_stores": 35,
+        "with_pending_stores": 45
+      },
+      {
+        "case": "test_unordered_load_gets_no_block_a_store_still_reads[mamba-on_preemption-False]",
+        "overlaps": 0,
+        "peer_loads": 70,
+        "same_step_overlaps": 0,
+        "steps": 440,
+        "stores": 14,
+        "with_new_stores": 0,
+        "with_pending_stores": 5
+      },
+      {
+        "case": "test_unordered_load_gets_no_block_a_store_still_reads[mamba-on_preemption-True]",
+        "overlaps": 0,
+        "peer_loads": 66,
+        "same_step_overlaps": 0,
+        "steps": 519,
+        "stores": 8,
+        "with_new_stores": 0,
+        "with_pending_stores": 2
+      }
+    ],
+    "total": {
+      "overlaps": 0,
+      "peer_loads": 848,
+      "same_step_overlaps": 0,
+      "steps": 5458,
+      "stores": 1508,
+      "with_new_stores": 136,
+      "with_pending_stores": 303
+    }
+  }
+}

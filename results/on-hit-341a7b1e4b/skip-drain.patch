@@ -1,0 +1,16 @@
+--- a/vllm/distributed/kv_transfer/kv_connector/v1/offloading/scheduler/store_triggers/on_hit.py
++++ b/vllm/distributed/kv_transfer/kv_connector/v1/offloading/scheduler/store_triggers/on_hit.py
+@@ -87,12 +87,7 @@
+     def pending_store_block_ids(
+         self, req_states: Mapping[ReqId, RequestOffloadState]
+     ) -> Iterator[int]:
+-        for req_id, hit_tokens in self._hits.items():
+-            state = req_states[req_id]
+-            if state.finished_context is not None and not state.finished_signaled:
+-                yield from self._pending_chunk_block_ids(
+-                    state, min(hit_tokens, state.req.num_computed_tokens)
+-                )
++        return iter(())
+
+     @override
+     def build_store_jobs(

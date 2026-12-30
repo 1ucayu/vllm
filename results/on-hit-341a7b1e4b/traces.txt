@@ -1,0 +1,94 @@
+=== order ===
+OBSERVE {"step": "fill", "events": ["allocated id-1"], "preempted": [], "stores": [], "receives": [], "pushes": []}
+OBSERVE {"step": "shortfall", "events": ["allocated id-1", "protect", "blocked id-3"], "preempted": [], "stores": [], "receives": [], "pushes": []}
+OBSERVE {"step": "spill", "events": ["blocked id-1", "preempt id-1"], "preempted": ["id-1"], "stores": [0], "receives": [], "pushes": []}
+OBSERVE {"step": "pending", "events": ["protect", "blocked id-3"], "preempted": [], "stores": [], "receives": [], "pushes": []}
+OBSERVE {"step": "ready", "events": ["protect", "allocated id-3"], "preempted": [], "stores": [], "receives": ["id-3"], "pushes": []}
+OBSERVE {"step": "fill", "events": ["allocated id-1"], "preempted": [], "stores": [], "receives": [], "pushes": []}
+OBSERVE {"step": "shortfall", "events": ["allocated id-1", "protect", "blocked id-3"], "preempted": [], "stores": [], "receives": [], "pushes": []}
+OBSERVE {"step": "spill", "events": ["blocked id-1", "preempt id-1"], "preempted": ["id-1"], "stores": [0], "receives": [], "pushes": []}
+OBSERVE {"step": "pending", "events": ["protect", "blocked id-3"], "preempted": [], "stores": [], "receives": [], "pushes": []}
+OBSERVE {"step": "ready", "events": ["protect", "allocated id-3"], "preempted": [], "stores": [], "receives": ["id-3"], "pushes": []}
+OBSERVE {"step": "fill", "events": ["allocated id-1"], "preempted": [], "stores": [], "receives": [], "pushes": []}
+OBSERVE {"step": "shortfall", "events": ["allocated id-1", "protect", "blocked id-3"], "preempted": [], "stores": [], "receives": [], "pushes": []}
+OBSERVE {"step": "spill", "events": ["blocked id-1", "preempt id-1"], "preempted": ["id-1"], "stores": [0], "receives": [], "pushes": []}
+OBSERVE {"step": "pending", "events": ["protect", "blocked id-3"], "preempted": [], "stores": [], "receives": [], "pushes": []}
+OBSERVE {"step": "ready", "events": ["protect", "allocated id-3"], "preempted": [], "stores": [], "receives": ["id-3"], "pushes": []}
+OBSERVE {"step": "fill", "events": ["allocated id-1"], "preempted": [], "stores": [], "receives": [], "pushes": []}
+OBSERVE {"step": "shortfall", "events": ["allocated id-1", "protect", "blocked id-3"], "preempted": [], "stores": [], "receives": [], "pushes": []}
+OBSERVE {"step": "spill", "events": ["blocked id-1", "preempt id-1"], "preempted": ["id-1"], "stores": [0], "receives": [], "pushes": []}
+OBSERVE {"step": "pending", "events": ["protect", "blocked id-3"], "preempted": [], "stores": [], "receives": [], "pushes": []}
+OBSERVE {"step": "ready", "events": ["protect", "allocated id-3"], "preempted": [], "stores": [], "receives": ["id-3"], "pushes": []}
+OBSERVE {"step": "fill", "events": ["allocated id-1"], "preempted": [], "stores": [], "receives": [], "pushes": []}
+OBSERVE {"step": "shortfall", "events": ["allocated id-1", "protect", "blocked id-3"], "preempted": [], "stores": [], "receives": [], "pushes": []}
+OBSERVE {"step": "spill", "events": ["blocked id-1", "preempt id-1"], "preempted": ["id-1"], "stores": [0], "receives": [], "pushes": []}
+OBSERVE {"step": "pending", "events": ["protect", "blocked id-3"], "preempted": [], "stores": [], "receives": [], "pushes": []}
+OBSERVE {"step": "ready", "events": ["protect", "allocated id-3"], "preempted": [], "stores": [], "receives": ["id-3"], "pushes": ["id-3"]}
+OBSERVE {"step": "fill", "events": ["allocated id-1"], "preempted": [], "stores": [], "receives": [], "pushes": []}
+OBSERVE {"step": "shortfall", "events": ["allocated id-1", "protect", "blocked id-3"], "preempted": [], "stores": [], "receives": [], "pushes": []}
+OBSERVE {"step": "spill", "events": ["blocked id-1", "preempt id-1"], "preempted": ["id-1"], "stores": [0], "receives": [], "pushes": []}
+OBSERVE {"step": "pending", "events": ["protect", "blocked id-3"], "preempted": [], "stores": [], "receives": [], "pushes": []}
+OBSERVE {"step": "ready", "events": ["protect", "allocated id-3"], "preempted": [], "stores": [], "receives": ["id-3"], "pushes": ["id-3"]}
+OBSERVE {"step": "fill", "events": ["allocated id-1"], "preempted": [], "stores": [], "receives": [], "pushes": []}
+OBSERVE {"step": "shortfall", "events": ["allocated id-1", "protect", "blocked id-3"], "preempted": [], "stores": [], "receives": [], "pushes": []}
+OBSERVE {"step": "spill", "events": ["blocked id-1", "preempt id-1"], "preempted": ["id-1"], "stores": [0], "receives": [], "pushes": []}
+OBSERVE {"step": "pending", "events": ["protect", "blocked id-3"], "preempted": [], "stores": [], "receives": [], "pushes": []}
+OBSERVE {"step": "ready", "events": ["protect", "allocated id-3"], "preempted": [], "stores": [], "receives": ["id-3"], "pushes": ["id-3"]}
+OBSERVE {"step": "fill", "events": ["allocated id-1"], "preempted": [], "stores": [], "receives": [], "pushes": []}
+OBSERVE {"step": "shortfall", "events": ["allocated id-1", "protect", "blocked id-3"], "preempted": [], "stores": [], "receives": [], "pushes": []}
+OBSERVE {"step": "spill", "events": ["blocked id-1", "preempt id-1"], "preempted": ["id-1"], "stores": [0], "receives": [], "pushes": []}
+OBSERVE {"step": "pending", "events": ["protect", "blocked id-3"], "preempted": [], "stores": [], "receives": [], "pushes": []}
+OBSERVE {"step": "ready", "events": ["protect", "allocated id-3"], "preempted": [], "stores": [], "receives": ["id-3"], "pushes": ["id-3"]}
+OBSERVE {"step": "fill", "events": ["allocated id-1"], "preempted": [], "stores": [], "receives": [], "pushes": []}
+OBSERVE {"step": "shortfall", "events": ["allocated id-1", "protect", "allocated id-2", "protect", "blocked id-3"], "preempted": [], "stores": [], "receives": ["id-2"], "pushes": []}
+OBSERVE {"step": "spill", "events": ["blocked id-1", "preempt id-1"], "preempted": ["id-1"], "stores": [0], "receives": [], "pushes": []}
+OBSERVE {"step": "pending", "events": ["protect", "blocked id-3"], "preempted": [], "stores": [], "receives": [], "pushes": []}
+OBSERVE {"step": "ready", "events": ["protect", "allocated id-3"], "preempted": [], "stores": [], "receives": ["id-3"], "pushes": []}
+OBSERVE {"step": "fill", "events": ["allocated id-1"], "preempted": [], "stores": [], "receives": [], "pushes": []}
+OBSERVE {"step": "shortfall", "events": ["allocated id-1", "protect", "allocated id-2", "protect", "blocked id-3"], "preempted": [], "stores": [], "receives": ["id-2"], "pushes": []}
+OBSERVE {"step": "spill", "events": ["blocked id-1", "preempt id-1"], "preempted": ["id-1"], "stores": [0], "receives": [], "pushes": []}
+OBSERVE {"step": "pending", "events": ["protect", "blocked id-3"], "preempted": [], "stores": [], "receives": [], "pushes": []}
+OBSERVE {"step": "ready", "events": ["protect", "allocated id-3"], "preempted": [], "stores": [], "receives": ["id-3"], "pushes": []}
+OBSERVE {"step": "fill", "events": ["allocated id-1"], "preempted": [], "stores": [], "receives": [], "pushes": []}
+OBSERVE {"step": "shortfall", "events": ["allocated id-1", "protect", "allocated id-2", "protect", "blocked id-3"], "preempted": [], "stores": [], "receives": ["id-2"], "pushes": []}
+OBSERVE {"step": "spill", "events": ["blocked id-1", "preempt id-1"], "preempted": ["id-1"], "stores": [0], "receives": [], "pushes": []}
+OBSERVE {"step": "pending", "events": ["protect", "blocked id-3"], "preempted": [], "stores": [], "receives": [], "pushes": []}
+OBSERVE {"step": "ready", "events": ["protect", "allocated id-3"], "preempted": [], "stores": [], "receives": ["id-3"], "pushes": []}
+OBSERVE {"step": "fill", "events": ["allocated id-1"], "preempted": [], "stores": [], "receives": [], "pushes": []}
+OBSERVE {"step": "shortfall", "events": ["allocated id-1", "protect", "allocated id-2", "protect", "blocked id-3"], "preempted": [], "stores": [], "receives": ["id-2"], "pushes": []}
+OBSERVE {"step": "spill", "events": ["blocked id-1", "preempt id-1"], "preempted": ["id-1"], "stores": [0], "receives": [], "pushes": []}
+OBSERVE {"step": "pending", "events": ["protect", "blocked id-3"], "preempted": [], "stores": [], "receives": [], "pushes": []}
+OBSERVE {"step": "ready", "events": ["protect", "allocated id-3"], "preempted": [], "stores": [], "receives": ["id-3"], "pushes": []}
+OBSERVE {"step": "fill", "events": ["allocated id-1"], "preempted": [], "stores": [], "receives": [], "pushes": []}
+OBSERVE {"step": "shortfall", "events": ["allocated id-1", "protect", "allocated id-2", "protect", "blocked id-3"], "preempted": [], "stores": [], "receives": ["id-2"], "pushes": ["id-2"]}
+OBSERVE {"step": "spill", "events": ["blocked id-1", "preempt id-1"], "preempted": ["id-1"], "stores": [0], "receives": [], "pushes": []}
+OBSERVE {"step": "pending", "events": ["protect", "blocked id-3"], "preempted": [], "stores": [], "receives": [], "pushes": []}
+OBSERVE {"step": "ready", "events": ["protect", "allocated id-3"], "preempted": [], "stores": [], "receives": ["id-3"], "pushes": ["id-3"]}
+OBSERVE {"step": "fill", "events": ["allocated id-1"], "preempted": [], "stores": [], "receives": [], "pushes": []}
+OBSERVE {"step": "shortfall", "events": ["allocated id-1", "protect", "allocated id-2", "protect", "blocked id-3"], "preempted": [], "stores": [], "receives": ["id-2"], "pushes": ["id-2"]}
+OBSERVE {"step": "spill", "events": ["blocked id-1", "preempt id-1"], "preempted": ["id-1"], "stores": [0], "receives": [], "pushes": []}
+OBSERVE {"step": "pending", "events": ["protect", "blocked id-3"], "preempted": [], "stores": [], "receives": [], "pushes": []}
+OBSERVE {"step": "ready", "events": ["protect", "allocated id-3"], "preempted": [], "stores": [], "receives": ["id-3"], "pushes": ["id-3"]}
+OBSERVE {"step": "fill", "events": ["allocated id-1"], "preempted": [], "stores": [], "receives": [], "pushes": []}
+OBSERVE {"step": "shortfall", "events": ["allocated id-1", "protect", "allocated id-2", "protect", "blocked id-3"], "preempted": [], "stores": [], "receives": ["id-2"], "pushes": ["id-2"]}
+OBSERVE {"step": "spill", "events": ["blocked id-1", "preempt id-1"], "preempted": ["id-1"], "stores": [0], "receives": [], "pushes": []}
+OBSERVE {"step": "pending", "events": ["protect", "blocked id-3"], "preempted": [], "stores": [], "receives": [], "pushes": []}
+OBSERVE {"step": "ready", "events": ["protect", "allocated id-3"], "preempted": [], "stores": [], "receives": ["id-3"], "pushes": ["id-3"]}
+OBSERVE {"step": "fill", "events": ["allocated id-1"], "preempted": [], "stores": [], "receives": [], "pushes": []}
+OBSERVE {"step": "shortfall", "events": ["allocated id-1", "protect", "allocated id-2", "protect", "blocked id-3"], "preempted": [], "stores": [], "receives": ["id-2"], "pushes": ["id-2"]}
+OBSERVE {"step": "spill", "events": ["blocked id-1", "preempt id-1"], "preempted": ["id-1"], "stores": [0], "receives": [], "pushes": []}
+OBSERVE {"step": "pending", "events": ["protect", "blocked id-3"], "preempted": [], "stores": [], "receives": [], "pushes": []}
+OBSERVE {"step": "ready", "events": ["protect", "allocated id-3"], "preempted": [], "stores": [], "receives": ["id-3"], "pushes": ["id-3"]}
+
+=== deferred ===
+RESULT {"transport": "NixlConnector", "abort": false, "state": "PREEMPTED", "scheduled": 3, "processed": 1, "original": [1, 2, 3, 4], "spill": [1, 2, 3, 4], "deferred": false, "destination": [], "reader_status": "WAITING"}
+RESULT {"transport": "NixlConnector", "abort": true, "state": "FINISHED_ABORTED", "scheduled": 3, "processed": 1, "original": [1, 2, 3, 4], "spill": [1, 2, 3, 4], "deferred": false, "destination": [], "reader_status": "WAITING"}
+RESULT {"transport": "NixlPushConnector", "abort": false, "state": "PREEMPTED", "scheduled": 3, "processed": 1, "original": [1, 2, 3, 4], "spill": [1, 2, 3, 4], "deferred": false, "destination": [], "reader_status": "WAITING"}
+RESULT {"transport": "NixlPushConnector", "abort": true, "state": "FINISHED_ABORTED", "scheduled": 3, "processed": 1, "original": [1, 2, 3, 4], "spill": [1, 2, 3, 4], "deferred": false, "destination": [], "reader_status": "WAITING"}
+
+=== trace-candidate ===
+OBSERVATION {"case": "test_read_only_preemption_does_not_block_nixl", "step": 1, "free_blocks": 0, "statuses": {"id-1": "RUNNING"}, "reservations": {}}
+OBSERVATION {"case": "test_read_only_preemption_does_not_block_nixl", "step": 2, "free_blocks": 0, "statuses": {"id-1": "PREEMPTED", "id-2": "WAITING_FOR_REMOTE_KVS"}, "reservations": {"id-2": {"cached": 0, "fresh": 0, "blocks": [[1, 2, 3, 4]]}}}
+OBSERVATION {"case": "test_store_hold_does_not_inflate_parked_swa_reservation", "step": 1, "free_blocks": 59, "statuses": {"id-1": "RUNNING"}, "reservations": {}}
+OBSERVATION {"case": "test_store_hold_does_not_inflate_parked_swa_reservation", "step": 2, "free_blocks": 58, "statuses": {"id-2": "WAITING_FOR_REMOTE_KVS"}, "reservations": {"id-2": {"cached": 21, "fresh": 21, "blocks": [[1, 2, 5], [0, 4, 6]]}}}
+OBSERVATION {"case": "test_store_hold_does_not_inflate_parked_swa_reservation", "step": 3, "free_blocks": 21, "statuses": {"id-2": "WAITING_FOR_REMOTE_KVS", "id-3": "WAITING_FOR_REMOTE_KVS"}, "reservations": {"id-2": {"cached": 21, "fresh": 21, "blocks": [[1, 2, 5], [0, 4, 6]]}, "id-3": {"cached": 0, "fresh": 0, "blocks": [[42], [43]]}}}

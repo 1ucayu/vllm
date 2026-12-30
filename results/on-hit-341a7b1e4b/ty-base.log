@@ -1,0 +1,16 @@
+tests/v1/kv_connector/unit/offloading_connector/test_scheduler.py:1076:13: error[missing-attribute] Object of type `KVCacheEvent` has no attribute `group_idx`
+tests/v1/kv_connector/unit/offloading_connector/test_scheduler.py:1077:24: error[missing-attribute] Object of type `KVCacheEvent` has no attribute `group_idx`
+tests/v1/kv_connector/unit/offloading_connector/test_scheduler.py:1079:12: error[missing-attribute] Object of type `KVCacheEvent` has no attribute `block_size`
+tests/v1/kv_connector/unit/offloading_connector/test_scheduler.py:1080:12: error[missing-attribute] Object of type `KVCacheEvent` has no attribute `token_ids`
+tests/v1/kv_connector/unit/offloading_connector/test_scheduler.py:1081:16: error[missing-attribute] Object of type `KVCacheEvent` has no attribute `block_hashes`
+tests/v1/kv_connector/unit/offloading_connector/test_scheduler.py:1082:12: error[missing-attribute] Object of type `KVCacheEvent` has no attribute `parent_block_hash`
+tests/v1/kv_connector/unit/offloading_connector/test_scheduler.py:1085:12: error[missing-attribute] Object of type `KVCacheEvent` has no attribute `block_size`
+tests/v1/kv_connector/unit/offloading_connector/test_scheduler.py:1086:12: error[missing-attribute] Object of type `KVCacheEvent` has no attribute `token_ids`
+tests/v1/kv_connector/unit/offloading_connector/test_scheduler.py:1087:12: error[missing-attribute] Object of type `KVCacheEvent` has no attribute `kv_cache_spec_kind`
+tests/v1/kv_connector/unit/offloading_connector/test_scheduler.py:1088:12: error[missing-attribute] Object of type `KVCacheEvent` has no attribute `block_hashes`
+tests/v1/kv_connector/unit/offloading_connector/test_scheduler.py:1091:12: error[missing-attribute] Object of type `KVCacheEvent` has no attribute `parent_block_hash`
+tests/v1/kv_connector/unit/offloading_connector/test_scheduler.py:1432:24: error[missing-attribute] Object of type `KVCacheEvent` has no attribute `group_idx`
+tests/v1/kv_connector/unit/offloading_connector/test_scheduler.py:1434:12: error[missing-attribute] Object of type `KVCacheEvent` has no attribute `block_size`
+tests/v1/kv_connector/unit/offloading_connector/test_scheduler.py:1435:12: error[missing-attribute] Object of type `KVCacheEvent` has no attribute `token_ids`
+tests/v1/kv_connector/unit/offloading_connector/test_scheduler.py:1436:16: error[missing-attribute] Object of type `KVCacheEvent` has no attribute `block_hashes`
+Found 15 diagnostics
