@@ -273,6 +273,45 @@ Use the same launcher settings as the partial finish drain check, with `head=008
 # 8 passed, 314 deselected in 5.58s
 ```
 
+### Prefix eviction after a store hold
+
+The [review by sohom-cs](https://github.com/vllm-project/vllm/pull/78797#pullrequestreview-6556029050) reported that releasing a held prompt in block-number order could evict its first cached block. In the [fix](https://github.com/vllm-project/vllm/commit/91fe1e3c028aec62c85019f9cbce0f2ea18d6605), the offload scheduler deduplicates sources in first-seen order and the cache manager returns them tail first.
+
+The [allocation probe](experiments/eviction_check.py) uses the real scheduler, MultiConnector, CPU offload scheduler and block pool with a simulated NIXL endpoint. A completed prompt occupies all 16 usable blocks. A separate 65-token lookup can hit all 64 cached tokens. A one-block remote receive then forces exactly one eviction. In each protected tree the receive waits for the store acknowledgement. The main tree admits it immediately. This measures prefix reuse at allocation time.
+
+Each column is the number of initial prompt blocks cached at the high end of the pool. For example, column 8 uses IDs 9–16 followed by 1–8. Cells count consecutive reusable blocks after eviction, out of 16. The [records](results/eviction-91fe1e3c02/layouts.json) include the physical block sequence, initial free queue, victim and hit length for each of the 25 runs.
+
+| Source collection and release | 0 | 1 | 3 | 8 | 15 |
+|---|---:|---:|---:|---:|---:|
+| Main `61a780da71` | 15 | 15 | 15 | 15 | 15 |
+| Prior PR `008d60c669` | 0 | 1 | 3 | 8 | 15 |
+| Ordered deduplication alone | 0 | 0 | 0 | 0 | 0 |
+| Reversed release alone | 15 | 0 | 2 | 7 | 14 |
+| Both changes `91fe1e3c02` | 15 | 15 | 15 | 15 | 15 |
+
+The [two committed cases](results/eviction-91fe1e3c02/pytest.txt) cover columns 0 and 8. Copy the revised scheduler test into a disposable checkout of `008d60c669` and run the same selection there and on `91fe1e3c02`.
+
+```bash
+.venv/bin/python -m pytest -q --disable-warnings --tb=short \
+  tests/v1/kv_connector/unit/offloading_connector/test_scheduler.py::test_store_hold_preserves_cached_prefix_on_eviction
+# 008d60c669   2 failed in 16.51s
+# 91fe1e3c02   2 passed in 4.21s
+```
+
+For the layout probe, use the same revised scheduler test file in all five disposable trees. For reversed release alone, take only `vllm/v1/core/kv_cache_manager.py` from the fix on top of `008d60c669`. For ordered deduplication alone, take only `vllm/distributed/kv_transfer/kv_connector/v1/offloading/scheduler/scheduler.py` from the fix. Set `bundle` to this snapshot's absolute path and run from each checkout.
+
+```bash
+probe=tests/v1/kv_connector/unit/offloading_connector/test_eviction_check.py
+cp "$bundle/experiments/eviction_check.py" "$probe"
+.venv/bin/python -m pytest -s -q --tb=short --disable-warnings "$probe"
+```
+
+On an A100 SXM4 40 GB, the [regression selections](results/eviction-91fe1e3c02/pytest.txt) passed 1,304 distinct repository cases on [91fe1e3c02](https://github.com/vllm-project/vllm/commit/91fe1e3c028aec62c85019f9cbce0f2ea18d6605). Deduplicating JUnit class and test names gives 657 scheduler cases including the two eviction layouts, 196 MultiConnector CPU cases, 104 worker and metadata cases, 79 retention cases, 18 deferred-free cases, 241 core and remote-prefill cases, 8 prefix-cache cases and the Qwen cancellation test. The [16 scheduling traces](results/eviction-91fe1e3c02/waiting-order.txt), HiSparse, disabled-store and nested-hold diagnostics ran separately.
+
+With an independent CUDA writer, [main](results/eviction-91fe1e3c02/cuda-base.json) had 80/80 bad backups under forced reuse and [the PR](results/eviction-91fe1e3c02/cuda-candidate.json) had 0/80. Both passed all 40 controls. All 20 [resumed-writer trials](results/eviction-91fe1e3c02/resume.json) on the PR preserved the backup. The job used Python 3.13.18, PyTorch 2.14.0+cu132, NIXL 1.6.0 and the native wheel from the base commit.
+
+For the full comparison use the same selections as in [Temporary references and parked reservations](#temporary-references-and-parked-reservations), with `base=61a780da7105ca6720080773c1aa3f5762691549` and `head=91fe1e3c028aec62c85019f9cbce0f2ea18d6605`. The 19 allocation cases failed on main and passed on the PR. The eviction test compares the prior and updated PR because the step hold was introduced by this PR.
+
 ## How to read the results
 
 - **Single GPU.** [stream_probe.py](experiments/stream_probe.py) takes the destination IDs selected by the NIXL scheduler, then writes the test pattern on an independent CUDA stream. The store runs through the native GPU-to-CPU worker. Each version has six cases, two child orders, five repetitions, and two delay settings. A trial fails byte comparison when `wrong_source_ids` is nonempty. The spare capacity and ordered writer cases are controls. The NIXL library transport is simulated in this probe.
@@ -295,7 +334,7 @@ trial=$(mktemp -d)
 base=ff595acadf72f8c64e1b7355431aab25bb09d2fc
 head=cda48c8b31ad59c997eb693f746cced2ba84f39d
 git init -q "$trial/repo"
-git -C "$trial/repo" fetch --depth=6 --no-tags https://github.com/1ucayu/vllm.git "$head"
+git -C "$trial/repo" fetch --depth=7 --no-tags https://github.com/1ucayu/vllm.git "$head"
 git -C "$trial/repo" archive --format=tar.gz --output="$trial/upstream.tar.gz" "$base"
 git -C "$trial/repo" diff --name-only "$base" "$head" > "$trial/changed.txt"
 git -C "$trial/repo" diff "$base" "$head" > "$trial/change.patch"
