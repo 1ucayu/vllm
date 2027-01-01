@@ -1,0 +1,242 @@
+{
+  "base": {
+    "pairs": 40,
+    "shards": 5120,
+    "overlap_per_rank": [
+      62
+    ],
+    "pending_at_dispatch": 40,
+    "bad_backups": 0,
+    "bad_shards": 0,
+    "bad_restores": 0,
+    "token_changes": 0
+  },
+  "candidate": {
+    "pairs": 40,
+    "shards": 5120,
+    "overlap_per_rank": [
+      62
+    ],
+    "pending_at_dispatch": 0,
+    "bad_backups": 0,
+    "bad_shards": 0,
+    "bad_restores": 0,
+    "token_changes": 0
+  },
+  "base_ms": {
+    "step": {
+      "n": 40,
+      "median": 2.64533,
+      "p95": 3.37412,
+      "min": 1.66904,
+      "max": 6.04284
+    },
+    "clean_step": {
+      "n": 40,
+      "median": 1.71919,
+      "p95": 2.49973,
+      "min": 1.32442,
+      "max": 3.49056
+    },
+    "step_minus_clean": {
+      "n": 40,
+      "median": 0.84754,
+      "p95": 1.77553,
+      "min": -0.86427,
+      "max": 4.23077
+    },
+    "first_token": {
+      "n": 40,
+      "median": 101.6182,
+      "p95": 115.6762,
+      "min": 90.42588,
+      "max": 136.14103
+    },
+    "four_tokens": {
+      "n": 40,
+      "median": 208.91202,
+      "p95": 228.03724,
+      "min": 196.03784,
+      "max": 249.91021
+    },
+    "max_handler": {
+      "n": 40,
+      "median": 0.77513,
+      "p95": 1.12308,
+      "min": 0.44511,
+      "max": 1.60589
+    }
+  },
+  "candidate_ms": {
+    "step": {
+      "n": 40,
+      "median": 8.51573,
+      "p95": 10.08594,
+      "min": 6.84275,
+      "max": 11.47307
+    },
+    "clean_step": {
+      "n": 40,
+      "median": 1.73473,
+      "p95": 2.44659,
+      "min": 1.40774,
+      "max": 3.85345
+    },
+    "step_minus_clean": {
+      "n": 40,
+      "median": 6.60696,
+      "p95": 7.74534,
+      "min": 4.54479,
+      "max": 9.90769
+    },
+    "first_token": {
+      "n": 40,
+      "median": 109.50619,
+      "p95": 116.18876,
+      "min": 93.31042,
+      "max": 127.01082
+    },
+    "four_tokens": {
+      "n": 40,
+      "median": 216.54537,
+      "p95": 244.02166,
+      "min": 196.47347,
+      "max": 254.30044
+    },
+    "max_handler": {
+      "n": 40,
+      "median": 6.49901,
+      "p95": 7.26734,
+      "min": 5.42358,
+      "max": 8.24583
+    },
+    "rank0_wait": {
+      "n": 40,
+      "median": 4.0775,
+      "p95": 5.29719,
+      "min": 2.54326,
+      "max": 6.27693
+    },
+    "rank0_barrier": {
+      "n": 40,
+      "median": 1.61345,
+      "p95": 3.38646,
+      "min": 0.29023,
+      "max": 3.5356
+    },
+    "rank0_sum": {
+      "n": 40,
+      "median": 5.6709,
+      "p95": 6.34248,
+      "min": 4.94115,
+      "max": 6.90343
+    },
+    "rank1_wait": {
+      "n": 40,
+      "median": 5.45209,
+      "p95": 6.12532,
+      "min": 4.46689,
+      "max": 6.35996
+    },
+    "rank1_barrier": {
+      "n": 40,
+      "median": 0.49249,
+      "p95": 0.71154,
+      "min": 0.34604,
+      "max": 1.15822
+    },
+    "rank1_sum": {
+      "n": 40,
+      "median": 5.92198,
+      "p95": 6.76825,
+      "min": 4.86984,
+      "max": 7.16361
+    },
+    "max_rank_sum": {
+      "n": 40,
+      "median": 5.95097,
+      "p95": 6.76825,
+      "min": 4.94886,
+      "max": 7.16361
+    },
+    "max_rank_span": {
+      "n": 40,
+      "median": 5.95817,
+      "p95": 6.77397,
+      "min": 4.95849,
+      "max": 7.17727
+    },
+    "group_span": {
+      "n": 40,
+      "median": 5.97378,
+      "p95": 6.7907,
+      "min": 4.96026,
+      "max": 7.22675
+    },
+    "registration_after_last_wait": {
+      "n": 40,
+      "median": 0.65553,
+      "p95": 0.87694,
+      "min": 0.49296,
+      "max": 0.92175
+    }
+  },
+  "paired_delta_ms": {
+    "step": {
+      "n": 40,
+      "median": 5.54742,
+      "p95": 7.56455,
+      "min": 3.22823,
+      "max": 9.11813
+    },
+    "clean_step": {
+      "n": 40,
+      "median": 0.04773,
+      "p95": 0.70641,
+      "min": -1.85483,
+      "max": 2.52903
+    },
+    "step_minus_clean": {
+      "n": 40,
+      "median": 5.60836,
+      "p95": 8.2446,
+      "min": 2.80093,
+      "max": 10.14417
+    },
+    "first_token": {
+      "n": 40,
+      "median": 7.97309,
+      "p95": 21.53085,
+      "min": -33.37477,
+      "max": 30.39137
+    },
+    "four_tokens": {
+      "n": 40,
+      "median": 8.90486,
+      "p95": 40.99471,
+      "min": -34.37459,
+      "max": 53.8688
+    },
+    "max_handler": {
+      "n": 40,
+      "median": 5.58801,
+      "p95": 6.59935,
+      "min": 4.62389,
+      "max": 7.58928
+    }
+  },
+  "batch0_paired_step_ms": {
+    "n": 20,
+    "median": 5.22989,
+    "p95": 6.7303,
+    "min": 3.87183,
+    "max": 9.11813
+  },
+  "batch1_paired_step_ms": {
+    "n": 20,
+    "median": 6.04111,
+    "p95": 7.56455,
+    "min": 3.22823,
+    "max": 8.30722
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "phase": "tp2",
+  "base": "3a5cc38a7b0b9ef7c17dc670ca186c3c651c1373",
+  "candidate": "8c0848cdc41fc559f272e1e1452d6e9f60911cec",
+  "rounds": 2,
+  "measured_pairs": 40,
+  "excluded_warmups_per_process": 3,
+  "delay_cycles": 0
+}
